@@ -12,7 +12,7 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 @_exported import flutter_custom_tabs_ios
-@objc @_hasMissingDesignatedInitializers final public class CustomTabsPlugin : ObjectiveC.NSObject, Flutter.FlutterPlugin {
+@objc @_hasMissingDesignatedInitializers public class CustomTabsPlugin : ObjectiveC.NSObject, Flutter.FlutterPlugin {
   @objc public static func register(with registrar: any Flutter.FlutterPluginRegistrar)
   @objc deinit
 }

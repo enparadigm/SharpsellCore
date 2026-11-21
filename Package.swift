@@ -40,7 +40,7 @@ let package = Package(
                 "DKImagePickerController",
                 "DKPhotoGallery",
                 "file_picker",
-                "figma_design_library",
+                //                "figma_design_library",
                 //                                "FBLPromises",
                 "firebase_core",
                 "firebase_crashlytics",
@@ -146,8 +146,8 @@ let package = Package(
             .binaryTarget(name: "file_picker",
                           path: "artifacts/file_picker.xcframework"),
         
-            .binaryTarget(name: "figma_design_library",
-                          path: "artifacts/figma_design_library.xcframework"),
+        //            .binaryTarget(name: "figma_design_library",
+        //                          path: "artifacts/figma_design_library.xcframework"),
         
             .binaryTarget(name: "firebase_core",
                           path: "artifacts/firebase_core.xcframework"),
@@ -276,7 +276,7 @@ let package = Package(
                           path: "artifacts/pointer_interceptor_ios.xcframework"),
         
             .binaryTarget(name: "promises",
-                          path: "artifacts/promises.xcframework"),
+                          path: "artifacts/Promises.xcframework"),
         
             .binaryTarget(name: "printing",
                           path: "artifacts/printing.xcframework"),

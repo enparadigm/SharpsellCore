@@ -61,7 +61,7 @@ extension livekit_client.AudioRenderer : Flutter.FlutterStreamHandler {
   #endif
 }
 extension AVFAudio.AVAudioPCMBuffer {
-  public func serialize() -> [Swift.String : Any]
+  public func serializeAsBytes() -> [Swift.String : Any]
 }
 extension livekit_client.AudioRenderer : WebRTC.RTCAudioRenderer {
   @objc dynamic public func render(pcmBuffer: AVFAudio.AVAudioPCMBuffer)
@@ -107,6 +107,28 @@ public class LiveKitPlugin : ObjectiveC.NSObject, Flutter.FlutterPlugin {
   #if compiler(>=5.3) && $NonescapableTypes
   public func handleConfigureNativeAudio(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func handleSetAppleAudioSessionAutomaticManagementEnabled(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
+  #endif
+  public func handleDeactivateAppleAudioSession(result: @escaping Flutter.FlutterResult)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func handleSetAudioProcessingOptions(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
+  #endif
+  @discardableResult
+  @objc public static func setEngineAvailability(isInputAvailable: Swift.Bool, isOutputAvailable: Swift.Bool) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func handleSetEngineAvailability(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
+  #endif
+  public func handleEnsureMicrophoneAccess(result: @escaping Flutter.FlutterResult)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func handleSetMicrophoneMuteMode(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
+  #endif
+  public func handleGetMicrophoneMuteMode(result: @escaping Flutter.FlutterResult)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func handleStartLocalRecording(args: [Swift.String : Any?], result: @escaping Flutter.FlutterResult)
+  #endif
+  public func handleStopLocalRecording(result: @escaping Flutter.FlutterResult)
+  public func handleGetAudioProcessingState(result: @escaping Flutter.FlutterResult)
   @objc public func handle(_ call: Flutter.FlutterMethodCall, result: @escaping Flutter.FlutterResult)
   @objc override dynamic public init()
   @objc deinit
@@ -142,6 +164,7 @@ extension livekit_client.LKRemoteAudioTrack {
   #if compiler(>=5.3) && $NonescapableTypes
   public init(track: (any livekit_client.AudioTrack)?, binaryMessenger: any Flutter.FlutterBinaryMessenger, bandCount: Swift.Int = 7, isCentered: Swift.Bool = true, smoothTransition: Swift.Bool = true, smoothingFactor: Swift.Float = 0.3, visualizerId: Swift.String)
   #endif
+  public func stop()
   @objc deinit
   @objc public func render(pcmBuffer: AVFAudio.AVAudioPCMBuffer)
 }

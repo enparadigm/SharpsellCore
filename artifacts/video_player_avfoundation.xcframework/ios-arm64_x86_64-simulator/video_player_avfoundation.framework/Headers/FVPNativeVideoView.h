@@ -1,16 +1,16 @@
-// Copyright 2013 The Flutter Authors
+// Copyright 2013 The Flutter Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-@import AVFoundation;
+// Platform views are only supported on iOS as of now. Ifdefs are used to avoid compilation errors.
+
+#import <AVFoundation/AVFoundation.h>
 
 #if TARGET_OS_OSX
-@import FlutterMacOS;
+#import <FlutterMacOS/FlutterMacOS.h>
 #else
-@import Flutter;
+#import <Flutter/Flutter.h>
 #endif
-
-NS_ASSUME_NONNULL_BEGIN
 
 /// A class used to create a native video view that can be embedded in a Flutter app.
 /// This class wraps an AVPlayer instance and displays its video content.
@@ -23,5 +23,3 @@ NS_ASSUME_NONNULL_BEGIN
 /// It creates a video view instance and sets the provided AVPlayer instance to it.
 - (instancetype)initWithPlayer:(AVPlayer *)player;
 @end
-
-NS_ASSUME_NONNULL_END

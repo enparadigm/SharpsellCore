@@ -1,13 +1,13 @@
-// Copyright 2013 The Flutter Authors
+// Copyright 2013 The Flutter Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
 #import "FVPTextureBasedVideoPlayer.h"
 
 #if TARGET_OS_OSX
-@import FlutterMacOS;
+#import <FlutterMacOS/FlutterMacOS.h>
 #else
-@import Flutter;
+#import <Flutter/Flutter.h>
 #endif
 
 NS_ASSUME_NONNULL_BEGIN
@@ -23,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Called when the texture is unregistered.
 /// This method is used to clean up resources associated with the texture.
-- (void)onTextureUnregistered:(NSObject<FlutterTexture> *)texture;
+- (void)onTextureUnregistered:(nullable NSObject<FlutterTexture> *)texture;
 @end
 
 NS_ASSUME_NONNULL_END

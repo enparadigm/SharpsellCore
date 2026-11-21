@@ -449,21 +449,20 @@
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "(any Swift.Sendable)?",
+                "printedName": "Any?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Sendable",
-                    "printedName": "any Swift.Sendable",
-                    "usr": "s:s8SendableP"
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
                   }
                 ],
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:16url_launcher_ios11PigeonErrorC7detailss8Sendable_pSgvp",
-            "mangledName": "$s16url_launcher_ios11PigeonErrorC7detailss8Sendable_pSgvp",
+            "usr": "s:16url_launcher_ios11PigeonErrorC7detailsypSgvp",
+            "mangledName": "$s16url_launcher_ios11PigeonErrorC7detailsypSgvp",
             "moduleName": "url_launcher_ios",
             "declAttributes": [
               "Final",
@@ -481,21 +480,20 @@
                   {
                     "kind": "TypeNominal",
                     "name": "Optional",
-                    "printedName": "(any Swift.Sendable)?",
+                    "printedName": "Any?",
                     "children": [
                       {
                         "kind": "TypeNominal",
-                        "name": "Sendable",
-                        "printedName": "any Swift.Sendable",
-                        "usr": "s:s8SendableP"
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
                       }
                     ],
                     "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:16url_launcher_ios11PigeonErrorC7detailss8Sendable_pSgvg",
-                "mangledName": "$s16url_launcher_ios11PigeonErrorC7detailss8Sendable_pSgvg",
+                "usr": "s:16url_launcher_ios11PigeonErrorC7detailsypSgvg",
+                "mangledName": "$s16url_launcher_ios11PigeonErrorC7detailsypSgvg",
                 "moduleName": "url_launcher_ios",
                 "implicit": true,
                 "declAttributes": [
@@ -540,21 +538,20 @@
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "(any Swift.Sendable)?",
+                "printedName": "Any?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Sendable",
-                    "printedName": "any Swift.Sendable",
-                    "usr": "s:s8SendableP"
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
                   }
                 ],
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:16url_launcher_ios11PigeonErrorC4code7message7detailsACSS_SSSgs8Sendable_pSgtcfc",
-            "mangledName": "$s16url_launcher_ios11PigeonErrorC4code7message7detailsACSS_SSSgs8Sendable_pSgtcfc",
+            "usr": "s:16url_launcher_ios11PigeonErrorC4code7message7detailsACSS_SSSgypSgtcfc",
+            "mangledName": "$s16url_launcher_ios11PigeonErrorC4code7message7detailsACSS_SSSgypSgtcfc",
             "moduleName": "url_launcher_ios",
             "init_kind": "Designated"
           },
@@ -1055,47 +1052,6 @@
           },
           {
             "kind": "Var",
-            "name": "noUI",
-            "printedName": "noUI",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(url_launcher_ios.InAppLoadResult.Type) -> url_launcher_ios.InAppLoadResult",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "InAppLoadResult",
-                    "printedName": "url_launcher_ios.InAppLoadResult",
-                    "usr": "s:16url_launcher_ios15InAppLoadResultO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Metatype",
-                    "printedName": "url_launcher_ios.InAppLoadResult.Type",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "InAppLoadResult",
-                        "printedName": "url_launcher_ios.InAppLoadResult",
-                        "usr": "s:16url_launcher_ios15InAppLoadResultO"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:16url_launcher_ios15InAppLoadResultO4noUIyA2CmF",
-            "mangledName": "$s16url_launcher_ios15InAppLoadResultO4noUIyA2CmF",
-            "moduleName": "url_launcher_ios",
-            "declAttributes": [
-              "RawDocComment"
-            ],
-            "fixedbinaryorder": 3
-          },
-          {
-            "kind": "Var",
             "name": "dismissed",
             "printedName": "dismissed",
             "children": [
@@ -1133,7 +1089,7 @@
             "declAttributes": [
               "RawDocComment"
             ],
-            "fixedbinaryorder": 4
+            "fixedbinaryorder": 3
           },
           {
             "kind": "Constructor",
@@ -1286,8 +1242,8 @@
       },
       {
         "kind": "TypeDecl",
-        "name": "MessagesPigeonCodec",
-        "printedName": "MessagesPigeonCodec",
+        "name": "messagesPigeonCodec",
+        "printedName": "messagesPigeonCodec",
         "children": [
           {
             "kind": "Var",
@@ -1296,14 +1252,14 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "MessagesPigeonCodec",
-                "printedName": "url_launcher_ios.MessagesPigeonCodec",
-                "usr": "c:@M@url_launcher_ios@objc(cs)MessagesPigeonCodec"
+                "name": "messagesPigeonCodec",
+                "printedName": "url_launcher_ios.messagesPigeonCodec",
+                "usr": "c:@M@url_launcher_ios@objc(cs)messagesPigeonCodec"
               }
             ],
             "declKind": "Var",
-            "usr": "s:16url_launcher_ios19MessagesPigeonCodecC6sharedACvpZ",
-            "mangledName": "$s16url_launcher_ios19MessagesPigeonCodecC6sharedACvpZ",
+            "usr": "s:16url_launcher_ios19messagesPigeonCodecC6sharedACvpZ",
+            "mangledName": "$s16url_launcher_ios19messagesPigeonCodecC6sharedACvpZ",
             "moduleName": "url_launcher_ios",
             "static": true,
             "declAttributes": [
@@ -1321,14 +1277,14 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "MessagesPigeonCodec",
-                    "printedName": "url_launcher_ios.MessagesPigeonCodec",
-                    "usr": "c:@M@url_launcher_ios@objc(cs)MessagesPigeonCodec"
+                    "name": "messagesPigeonCodec",
+                    "printedName": "url_launcher_ios.messagesPigeonCodec",
+                    "usr": "c:@M@url_launcher_ios@objc(cs)messagesPigeonCodec"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:16url_launcher_ios19MessagesPigeonCodecC6sharedACvgZ",
-                "mangledName": "$s16url_launcher_ios19MessagesPigeonCodecC6sharedACvgZ",
+                "usr": "s:16url_launcher_ios19messagesPigeonCodecC6sharedACvgZ",
+                "mangledName": "$s16url_launcher_ios19messagesPigeonCodecC6sharedACvgZ",
                 "moduleName": "url_launcher_ios",
                 "static": true,
                 "implicit": true,
@@ -1346,14 +1302,14 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "MessagesPigeonCodec",
-                "printedName": "url_launcher_ios.MessagesPigeonCodec",
-                "usr": "c:@M@url_launcher_ios@objc(cs)MessagesPigeonCodec"
+                "name": "messagesPigeonCodec",
+                "printedName": "url_launcher_ios.messagesPigeonCodec",
+                "usr": "c:@M@url_launcher_ios@objc(cs)messagesPigeonCodec"
               }
             ],
             "declKind": "Constructor",
-            "usr": "c:@M@url_launcher_ios@objc(cs)MessagesPigeonCodec(im)init",
-            "mangledName": "$s16url_launcher_ios19MessagesPigeonCodecCACycfc",
+            "usr": "c:@M@url_launcher_ios@objc(cs)messagesPigeonCodec(im)init",
+            "mangledName": "$s16url_launcher_ios19messagesPigeonCodecCACycfc",
             "moduleName": "url_launcher_ios",
             "overriding": true,
             "implicit": true,
@@ -1367,8 +1323,8 @@
           }
         ],
         "declKind": "Class",
-        "usr": "c:@M@url_launcher_ios@objc(cs)MessagesPigeonCodec",
-        "mangledName": "$s16url_launcher_ios19MessagesPigeonCodecC",
+        "usr": "c:@M@url_launcher_ios@objc(cs)messagesPigeonCodec",
+        "mangledName": "$s16url_launcher_ios19messagesPigeonCodecC",
         "moduleName": "url_launcher_ios",
         "isOpen": true,
         "declAttributes": [
@@ -1876,7 +1832,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(launcher:viewPresenterProvider:)",
+            "printedName": "init(launcher:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -1890,17 +1846,11 @@
                 "printedName": "any url_launcher_ios.Launcher",
                 "hasDefaultArg": true,
                 "usr": "s:16url_launcher_ios8LauncherP"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "ViewPresenterProvider",
-                "printedName": "any url_launcher_ios.ViewPresenterProvider",
-                "usr": "s:16url_launcher_ios21ViewPresenterProviderP"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:16url_launcher_ios17URLLauncherPluginC0B021viewPresenterProviderAcA8Launcher_p_AA04ViewgH0_ptcfc",
-            "mangledName": "$s16url_launcher_ios17URLLauncherPluginC0B021viewPresenterProviderAcA8Launcher_p_AA04ViewgH0_ptcfc",
+            "usr": "s:16url_launcher_ios17URLLauncherPluginC0B0AcA8Launcher_p_tcfc",
+            "mangledName": "$s16url_launcher_ios17URLLauncherPluginC0B0AcA8Launcher_p_tcfc",
             "moduleName": "url_launcher_ios",
             "init_kind": "Designated"
           },
@@ -2767,146 +2717,32 @@
         ]
       },
       {
-        "kind": "Import",
-        "name": "Flutter",
-        "printedName": "Flutter",
-        "declKind": "Import",
-        "moduleName": "url_launcher_ios",
-        "declAttributes": [
-          "RawDocComment"
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "UIKit",
-        "printedName": "UIKit",
-        "declKind": "Import",
-        "moduleName": "url_launcher_ios"
-      },
-      {
         "kind": "TypeDecl",
-        "name": "ViewPresenter",
-        "printedName": "ViewPresenter",
+        "name": "UIViewController",
+        "printedName": "UIViewController",
         "children": [
           {
-            "kind": "Function",
-            "name": "present",
-            "printedName": "present(_:animated:completion:)",
+            "kind": "Var",
+            "name": "topViewController",
+            "printedName": "topViewController",
             "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
               {
                 "kind": "TypeNominal",
                 "name": "UIViewController",
                 "printedName": "UIKit.UIViewController",
                 "usr": "c:objc(cs)UIViewController"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "(() -> ())?",
-                "children": [
-                  {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "() -> ()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Void",
-                        "printedName": "()"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Void",
-                        "printedName": "()"
-                      }
-                    ]
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:16url_launcher_ios13ViewPresenterP7present_8animated10completionySo16UIViewControllerC_SbyycSgtF",
-            "mangledName": "$s16url_launcher_ios13ViewPresenterP7present_8animated10completionySo16UIViewControllerC_SbyycSgtF",
-            "moduleName": "url_launcher_ios",
-            "genericSig": "<τ_0_0 where τ_0_0 : url_launcher_ios.ViewPresenter>",
-            "sugared_genericSig": "<Self where Self : url_launcher_ios.ViewPresenter>",
-            "protocolReq": true,
-            "declAttributes": [
-              "RawDocComment"
-            ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
-          }
-        ],
-        "declKind": "Protocol",
-        "usr": "s:16url_launcher_ios13ViewPresenterP",
-        "mangledName": "$s16url_launcher_ios13ViewPresenterP",
-        "moduleName": "url_launcher_ios",
-        "declAttributes": [
-          "RawDocComment"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          }
-        ]
-      },
-      {
-        "kind": "TypeDecl",
-        "name": "ViewPresenterProvider",
-        "printedName": "ViewPresenterProvider",
-        "children": [
-          {
-            "kind": "Var",
-            "name": "viewPresenter",
-            "printedName": "viewPresenter",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "(any url_launcher_ios.ViewPresenter)?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ViewPresenter",
-                    "printedName": "any url_launcher_ios.ViewPresenter",
-                    "usr": "s:16url_launcher_ios13ViewPresenterP"
-                  }
-                ],
-                "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:16url_launcher_ios21ViewPresenterProviderP04viewE0AA0dE0_pSgvp",
-            "mangledName": "$s16url_launcher_ios21ViewPresenterProviderP04viewE0AA0dE0_pSgvp",
+            "usr": "s:So16UIViewControllerC16url_launcher_iosE07topViewB0ABvp",
+            "mangledName": "$sSo16UIViewControllerC16url_launcher_iosE07topViewB0ABvp",
             "moduleName": "url_launcher_ios",
-            "protocolReq": true,
+            "isOpen": true,
             "declAttributes": [
-              "RawDocComment"
+              "Preconcurrency",
+              "Custom"
             ],
+            "isFromExtension": true,
             "accessors": [
               {
                 "kind": "Accessor",
@@ -2915,207 +2751,22 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "(any url_launcher_ios.ViewPresenter)?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "ViewPresenter",
-                        "printedName": "any url_launcher_ios.ViewPresenter",
-                        "usr": "s:16url_launcher_ios13ViewPresenterP"
-                      }
-                    ],
-                    "usr": "s:Sq"
+                    "name": "UIViewController",
+                    "printedName": "UIKit.UIViewController",
+                    "usr": "c:objc(cs)UIViewController"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:16url_launcher_ios21ViewPresenterProviderP04viewE0AA0dE0_pSgvg",
-                "mangledName": "$s16url_launcher_ios21ViewPresenterProviderP04viewE0AA0dE0_pSgvg",
+                "usr": "s:So16UIViewControllerC16url_launcher_iosE07topViewB0ABvg",
+                "mangledName": "$sSo16UIViewControllerC16url_launcher_iosE07topViewB0ABvg",
                 "moduleName": "url_launcher_ios",
-                "genericSig": "<τ_0_0 where τ_0_0 : url_launcher_ios.ViewPresenterProvider>",
-                "sugared_genericSig": "<Self where Self : url_launcher_ios.ViewPresenterProvider>",
-                "protocolReq": true,
-                "reqNewWitnessTableEntry": true,
+                "isOpen": true,
+                "isFromExtension": true,
                 "accessorKind": "get"
               }
             ]
           }
         ],
-        "declKind": "Protocol",
-        "usr": "s:16url_launcher_ios21ViewPresenterProviderP",
-        "mangledName": "$s16url_launcher_ios21ViewPresenterProviderP",
-        "moduleName": "url_launcher_ios",
-        "declAttributes": [
-          "RawDocComment"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          }
-        ]
-      },
-      {
-        "kind": "TypeDecl",
-        "name": "DefaultViewPresenterProvider",
-        "printedName": "DefaultViewPresenterProvider",
-        "children": [
-          {
-            "kind": "Var",
-            "name": "registrar",
-            "printedName": "registrar",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "FlutterPluginRegistrar",
-                "printedName": "any Flutter.FlutterPluginRegistrar",
-                "usr": "c:objc(pl)FlutterPluginRegistrar"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC9registrar33_8789216EDB040CA6B1CE397069F21C5DLLSo22FlutterPluginRegistrar_pvp",
-            "mangledName": "$s16url_launcher_ios28DefaultViewPresenterProviderC9registrar33_8789216EDB040CA6B1CE397069F21C5DLLSo22FlutterPluginRegistrar_pvp",
-            "moduleName": "url_launcher_ios",
-            "isInternal": true,
-            "declAttributes": [
-              "Final",
-              "HasStorage",
-              "AccessControl"
-            ],
-            "fixedbinaryorder": 0,
-            "isLet": true,
-            "hasStorage": true
-          },
-          {
-            "kind": "Constructor",
-            "name": "init",
-            "printedName": "init(registrar:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "DefaultViewPresenterProvider",
-                "printedName": "url_launcher_ios.DefaultViewPresenterProvider",
-                "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "FlutterPluginRegistrar",
-                "printedName": "any Flutter.FlutterPluginRegistrar",
-                "usr": "c:objc(pl)FlutterPluginRegistrar"
-              }
-            ],
-            "declKind": "Constructor",
-            "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC9registrarACSo22FlutterPluginRegistrar_p_tcfc",
-            "mangledName": "$s16url_launcher_ios28DefaultViewPresenterProviderC9registrarACSo22FlutterPluginRegistrar_p_tcfc",
-            "moduleName": "url_launcher_ios",
-            "init_kind": "Designated"
-          },
-          {
-            "kind": "Var",
-            "name": "viewPresenter",
-            "printedName": "viewPresenter",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "(any url_launcher_ios.ViewPresenter)?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ViewPresenter",
-                    "printedName": "any url_launcher_ios.ViewPresenter",
-                    "usr": "s:16url_launcher_ios13ViewPresenterP"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC04viewF0AA0eF0_pSgvp",
-            "mangledName": "$s16url_launcher_ios28DefaultViewPresenterProviderC04viewF0AA0eF0_pSgvp",
-            "moduleName": "url_launcher_ios",
-            "declAttributes": [
-              "Final"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "(any url_launcher_ios.ViewPresenter)?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "ViewPresenter",
-                        "printedName": "any url_launcher_ios.ViewPresenter",
-                        "usr": "s:16url_launcher_ios13ViewPresenterP"
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC04viewF0AA0eF0_pSgvg",
-                "mangledName": "$s16url_launcher_ios28DefaultViewPresenterProviderC04viewF0AA0eF0_pSgvg",
-                "moduleName": "url_launcher_ios",
-                "declAttributes": [
-                  "Final"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          }
-        ],
-        "declKind": "Class",
-        "usr": "s:16url_launcher_ios28DefaultViewPresenterProviderC",
-        "mangledName": "$s16url_launcher_ios28DefaultViewPresenterProviderC",
-        "moduleName": "url_launcher_ios",
-        "declAttributes": [
-          "Final",
-          "RawDocComment"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "ViewPresenterProvider",
-            "printedName": "ViewPresenterProvider",
-            "usr": "s:16url_launcher_ios21ViewPresenterProviderP",
-            "mangledName": "$s16url_launcher_ios21ViewPresenterProviderP"
-          }
-        ]
-      },
-      {
-        "kind": "TypeDecl",
-        "name": "UIViewController",
-        "printedName": "UIViewController",
         "declKind": "Class",
         "usr": "c:objc(cs)UIViewController",
         "moduleName": "UIKit",
@@ -3203,13 +2854,6 @@
           },
           {
             "kind": "Conformance",
-            "name": "ViewPresenter",
-            "printedName": "ViewPresenter",
-            "usr": "s:16url_launcher_ios13ViewPresenterP",
-            "mangledName": "$s16url_launcher_ios13ViewPresenterP"
-          },
-          {
-            "kind": "Conformance",
             "name": "UITraitChangeObservable",
             "printedName": "UITraitChangeObservable",
             "usr": "s:5UIKit23UITraitChangeObservableP",
@@ -3222,72 +2866,65 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 1735,
+      "offset": 1747,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 1804,
+      "offset": 1816,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 1885,
+      "offset": 1897,
       "length": 1,
       "value": "2"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 2038,
+      "offset": 2050,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 2103,
+      "offset": 2115,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 2184,
+      "offset": 2196,
       "length": 1,
       "value": "2"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "IntegerLiteral",
-      "offset": 2264,
+      "offset": 2265,
       "length": 1,
       "value": "3"
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2333,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/messages.g.swift",
       "kind": "StringLiteral",
-      "offset": 5032,
+      "offset": 4964,
       "length": 2,
       "value": "\"\""
     },
     {
-      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.4.1\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/URLLaunchSession.swift",
+      "filePath": "\/Users\/nikunjkhunt\/.pub-cache\/hosted\/pub.dev\/url_launcher_ios-6.3.3\/ios\/url_launcher_ios\/Sources\/url_launcher_ios\/URLLaunchSession.swift",
       "kind": "BooleanLiteral",
-      "offset": 537,
+      "offset": 559,
       "length": 5,
       "value": "false"
     }

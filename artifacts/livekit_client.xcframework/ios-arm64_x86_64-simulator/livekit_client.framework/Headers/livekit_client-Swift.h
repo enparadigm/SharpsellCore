@@ -358,6 +358,16 @@ SWIFT_CLASS("_TtC14livekit_client18LKRemoteAudioTrack")
 SWIFT_CLASS("_TtC14livekit_client13LiveKitPlugin") SWIFT_AVAILABILITY(ios,introduced=13.0)
 @interface LiveKitPlugin : NSObject <FlutterPlugin>
 + (void)registerWithRegistrar:(id <FlutterPluginRegistrar> _Nonnull)registrar;
+/// Sets whether the WebRTC audio engine is allowed to run. This is the
+/// highest-priority gate over anything that may start the engine. Requests
+/// made while unavailable are honored once availability allows.
+/// Public native API so an AppDelegate can gate audio before the Flutter
+/// engine exists (e.g. a CallKit killed-state wake): when the audio device
+/// module is not created yet, the value is stored and applied at plugin
+/// registration, before any audio operation can start the engine.
+/// Returns <code>false</code> when the value was stored for deferred application,
+/// <code>true</code> when it was applied to the live audio device module.
++ (BOOL)setEngineAvailabilityWithIsInputAvailable:(BOOL)isInputAvailable isOutputAvailable:(BOOL)isOutputAvailable;
 - (void)handleMethodCall:(FlutterMethodCall * _Nonnull)call result:(FlutterResult _Nonnull)result;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
@@ -744,6 +754,16 @@ SWIFT_CLASS("_TtC14livekit_client18LKRemoteAudioTrack")
 SWIFT_CLASS("_TtC14livekit_client13LiveKitPlugin") SWIFT_AVAILABILITY(ios,introduced=13.0)
 @interface LiveKitPlugin : NSObject <FlutterPlugin>
 + (void)registerWithRegistrar:(id <FlutterPluginRegistrar> _Nonnull)registrar;
+/// Sets whether the WebRTC audio engine is allowed to run. This is the
+/// highest-priority gate over anything that may start the engine. Requests
+/// made while unavailable are honored once availability allows.
+/// Public native API so an AppDelegate can gate audio before the Flutter
+/// engine exists (e.g. a CallKit killed-state wake): when the audio device
+/// module is not created yet, the value is stored and applied at plugin
+/// registration, before any audio operation can start the engine.
+/// Returns <code>false</code> when the value was stored for deferred application,
+/// <code>true</code> when it was applied to the live audio device module.
++ (BOOL)setEngineAvailabilityWithIsInputAvailable:(BOOL)isInputAvailable isOutputAvailable:(BOOL)isOutputAvailable;
 - (void)handleMethodCall:(FlutterMethodCall * _Nonnull)call result:(FlutterResult _Nonnull)result;
 - (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
