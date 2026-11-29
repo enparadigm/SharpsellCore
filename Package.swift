@@ -80,7 +80,6 @@ let package = Package(
                 "printing",
                 "promises",
                 //                "Reachability",
-                "record_darwin",
                 //                "rive_common",
                 "SDWebImage",
                 "Sentry",
@@ -99,13 +98,10 @@ let package = Package(
 //                "Toast",
                 "TOCropViewController",
                 "url_launcher_ios",
-                "v_video_compressor",
                 "video_player_avfoundation",
                 "video_thumbnail",
                 "wakelock_plus",
                 "webview_flutter_wkwebview",
-                "flutter_webrtc",
-                "livekit_client"
                 
             ]),
         //        .testTarget(
@@ -284,9 +280,6 @@ let package = Package(
         //            .binaryTarget(name: "Reachability",
         //                          path: "artifacts/Reachability.xcframework"),
         
-            .binaryTarget(name: "record_darwin",
-                          path: "artifacts/record_darwin.xcframework"),
-        
         //            .binaryTarget(name: "rive_common",
         //                          path: "artifacts/rive_common.xcframework"),
         
@@ -335,9 +328,6 @@ let package = Package(
             .binaryTarget(name: "url_launcher_ios",
                           path: "artifacts/url_launcher_ios.xcframework"),
         
-            .binaryTarget(name: "v_video_compressor",
-                          path: "artifacts/v_video_compressor.xcframework"),
-        
             .binaryTarget(name: "video_player_avfoundation",
                           path: "artifacts/video_player_avfoundation.xcframework"),
         
@@ -349,12 +339,6 @@ let package = Package(
         
             .binaryTarget(name: "webview_flutter_wkwebview",
                           path: "artifacts/webview_flutter_wkwebview.xcframework"),
-        
-            .binaryTarget(name: "flutter_webrtc",
-                          path: "artifacts/flutter_webrtc.xcframework"),
-
-            .binaryTarget(name: "livekit_client",
-                          path: "artifacts/livekit_client.xcframework"),
 
     ]
 )
