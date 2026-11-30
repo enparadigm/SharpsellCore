@@ -3,66 +3,29 @@
 ## SDK Integrations
 
 Add Sharpsell with Swift Package Manager only. Do not use CocoaPods and do not Embed & Sign
-`App.xcframework` or `Flutter.xcframework`.
+individual Flutter xcframeworks — they ship as binary targets inside this package.
 
-1. Add **FlutterNativeIntegration** (from SharpsellCore's `SwiftPackages/`) as a local Swift package.
-2. Add `SharpsellCore/Sources/SharpsellCore/*.swift` to the app target (`Sharpsell.services`).
-3. Set `FLUTTER_SWIFT_PACKAGE_OUTPUT` and run Flutter's `prebuild` / `assemble` scripts.
+### 1. Add SharpsellCore
 
-Xcode cannot nest `FlutterNativeIntegration` under SharpsellCore (duplicate `FlutterFramework`
-identity). SharpsellCore's Package.swift is API-only. The host app must add FlutterNativeIntegration
-directly.
+1. Unzip / clone this SharpsellCore bundle from the Sharpsell team.
+2. In Xcode, File → Add Package Dependencies → Add Local → select this folder
+   (the directory that contains `Package.swift`).
+3. Add the **SharpsellCore** product to your app target.
 
-### 1. Add FlutterNativeIntegration
+`import SharpsellCore` and use `Sharpsell.services`. Engine, Dart app, and plugins are
+`Frameworks/Release/*.xcframework` (filled by generate-sdk). Do not add FlutterNativeIntegration,
+and do not set `FLUTTER_SWIFT_PACKAGE_OUTPUT` or Flutter assemble scripts.
 
-1. Unzip / clone the SharpsellCore bundle from the Sharpsell team.
-2. In Xcode, File → Add Package Dependencies → Add Local → select
-   `SharpsellCore/SwiftPackages/FlutterNativeIntegration`.
-3. Add the **FlutterNativeIntegration** product to your app target.
-4. Add `Sources/SharpsellCore/*.swift` to the app target (same APIs as `Sharpsell.services`).
-
-### 2. FlutterNativeIntegration build settings
-
-Generated `SwiftPackages/FlutterNativeIntegration` (engine, plugins, Dart app) and
-`SwiftPackages/Scripts` sit next to SharpsellCore. The host links FNI; it does not nest it.
-
-1. Target → Build Settings:
-   - `FLUTTER_SWIFT_PACKAGE_OUTPUT` = path to `SwiftPackages` (sibling checkout:
-     `$(SRCROOT)/../SharpsellCore/SwiftPackages`)
-   - `ENABLE_USER_SCRIPT_SANDBOXING` = `NO`
-   - Do **not** set `FLUTTER_APPLICATION_PATH` unless every Mac has Flutter installed.
-2. Product → Scheme → Edit Scheme → Build → Pre-actions → New Run Script Action (Provide build
-   settings from your app target):
-
-```
-/bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" prebuild
-```
-
-3. Target → Build Phases → New Run Script Phase (uncheck Based on dependency analysis). Script:
-
-```
-/bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" assemble
-```
-
-Input File Lists:
-
-```
-$(FLUTTER_SWIFT_PACKAGE_OUTPUT)/Scripts/FlutterAssembleInputs.xcfilelist
-```
-
-Debug vs Release is taken from the Xcode configuration (`CONFIGURATION` / `FLUTTER_BUILD_MODE`). You
-do not swap framework folders.
+Do not add a second Firebase iOS SDK Swift package if the plugin xcframeworks already include it.
 
 ## Testing sharpsell in iOS Simulators
 
-Run the **Debug** configuration. The assemble script copies Debug Flutter artifacts. Use **Release**
-for App Store / TestFlight archives.
+The shipped xcframeworks are **Release**. You can run the host app in Xcode Debug; Flutter inside
+the SDK is still the Release engine. Use **Release** for App Store / TestFlight archives.
 
 ## SDK functions
 
-**Note:** Host apps compile `Sources/SharpsellCore/*.swift` into the app target, so there is no
-`import SharpsellCore`. Use `Sharpsell.services` directly. If you instead add SharpsellCore as a
-Swift package product (SwiftPM CLI), then `import SharpsellCore`.
+**Note:** `import SharpsellCore` in the class or struct where you access Sharpsell.
 
 Make sure to call `createSmartSellEngine` and then `initialize` before calling any other SDK
 functions.
