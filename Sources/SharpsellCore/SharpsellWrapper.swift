@@ -115,7 +115,7 @@ public struct SharpSellWrapper{
                 return
             }
             NSLog("Sharpsell - in getMoEngageAppId - \(appId)")
-            let sdkConfig = MoEngageSDKConfig(withAppID: appId)
+            let sdkConfig = MoEngageSDKConfig(appId: appId, dataCenter: .data_center_01)
             MoEngageInitializer.sharedInstance.initializeDefaultInstance(sdkConfig)
         } onFailure: { errorMessage, _ in
             NSLog("Sharpsell Error: getMoEngageAppId failed - \(errorMessage)")
