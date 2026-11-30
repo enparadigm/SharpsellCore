@@ -9,9 +9,9 @@ Add Sharpsell with Swift Package Manager only. Do not use CocoaPods and do not E
 2. Add `SharpsellCore/Sources/SharpsellCore/*.swift` to the app target (`Sharpsell.services`).
 3. Set `FLUTTER_SWIFT_PACKAGE_OUTPUT` and run Flutter's `prebuild` / `assemble` scripts.
 
-Xcode cannot currently nest `FlutterNativeIntegration` under another Swift package (duplicate
-`FlutterFramework` identity). The SwiftPM CLI resolves SharpsellCore's Package.swift; the host app
-must add FlutterNativeIntegration directly.
+Xcode cannot nest `FlutterNativeIntegration` under SharpsellCore (duplicate `FlutterFramework`
+identity). SharpsellCore's Package.swift is API-only. The host app must add FlutterNativeIntegration
+directly.
 
 ### 1. Add FlutterNativeIntegration
 
@@ -23,8 +23,8 @@ must add FlutterNativeIntegration directly.
 
 ### 2. FlutterNativeIntegration build settings
 
-SharpsellCore depends on generated `SwiftPackages/FlutterNativeIntegration` (engine, plugins, Dart
-app) and `SwiftPackages/Scripts`.
+Generated `SwiftPackages/FlutterNativeIntegration` (engine, plugins, Dart app) and
+`SwiftPackages/Scripts` sit next to SharpsellCore. The host links FNI; it does not nest it.
 
 1. Target → Build Settings:
    - `FLUTTER_SWIFT_PACKAGE_OUTPUT` = path to `SwiftPackages` (sibling checkout:
