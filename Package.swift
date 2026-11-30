@@ -1,34 +1,24 @@
-// swift-tools-version: 5.9
-// Public iOS SDK: Sharpsell.services + Release xcframework binaryTargets.
-// generate-sdk fills the SHARPSELL_SPM_* marker blocks from Frameworks/Release.
+// swift-tools-version:5.9
+// Thin public iOS SDK API (`Sharpsell.services`).
+// Do not depend on FlutterNativeIntegration here — Xcode errors with a duplicate
+// FlutterFramework identity if FNI is nested under this package and also added
+// to the host. Host apps add FlutterNativeIntegration themselves and compile
+// Sources/SharpsellCore into the app target.
 
 import PackageDescription
 
 let package = Package(
     name: "SharpsellCore",
-    platforms: [
-        .iOS("15.0")
-    ],
+    platforms: [.iOS("15.0")],
     products: [
         .library(
             name: "SharpsellCore",
-            targets: [
-                "SharpsellCore",
-                // SHARPSELL_SPM_PRODUCT_TARGETS_BEGIN
-                // SHARPSELL_SPM_PRODUCT_TARGETS_END
-            ]
-        )
+            targets: ["SharpsellCore"]
+        ),
     ],
     targets: [
         .target(
-            name: "SharpsellCore",
-            dependencies: [
-                // SHARPSELL_SPM_BINARY_DEPS_BEGIN
-                // SHARPSELL_SPM_BINARY_DEPS_END
-            ],
-            path: "Sources/SharpsellCore"
+            name: "SharpsellCore"
         ),
-        // SHARPSELL_SPM_BINARY_TARGETS_BEGIN
-        // SHARPSELL_SPM_BINARY_TARGETS_END
     ]
 )
