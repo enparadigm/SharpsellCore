@@ -1,9 +1,7 @@
 // swift-tools-version:5.9
-// Thin public iOS SDK API (`Sharpsell.services`).
-// Do not depend on FlutterNativeIntegration here — Xcode errors with a duplicate
-// FlutterFramework identity if FNI is nested under this package and also added
-// to the host. Host apps add FlutterNativeIntegration themselves and compile
-// Sources/SharpsellCore into the app target.
+// Public iOS SDK API (`Sharpsell.services`).
+// Hosts add this repo from git (File → Add Package Dependencies). Path-depends
+// on FlutterNativeIntegration — do not also add FNI (duplicate FlutterFramework).
 
 import PackageDescription
 
@@ -16,9 +14,21 @@ let package = Package(
             targets: ["SharpsellCore"]
         ),
     ],
+    dependencies: [
+        .package(
+            name: "FlutterNativeIntegration",
+            path: "SwiftPackages/FlutterNativeIntegration"
+        ),
+    ],
     targets: [
         .target(
-            name: "SharpsellCore"
+            name: "SharpsellCore",
+            dependencies: [
+                .product(
+                    name: "FlutterNativeIntegration",
+                    package: "FlutterNativeIntegration"
+                ),
+            ]
         ),
     ]
 )
