@@ -1,0 +1,223 @@
+import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/db/lookup/lookup_models.dart';
+
+CREATE TABLE lookup_presentation_master(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    display_name TEXT AS displayName,
+    sequence INT NOT NULL,
+    element1_hint TEXT AS element1Hint,
+    element2_hint TEXT AS element2Hint,
+    element3_hint TEXT AS element3Hint,
+    element1_label TEXT AS element1Label,
+    element2_label TEXT AS element2Label,
+    element3_label TEXT AS element3Label,
+    element1_mandatory INT AS element1Mandatory,
+    element2_mandatory INT AS element2Mandatory,
+    element3_mandatory INT AS element3Mandatory,
+    element1_display INT AS element1Display,
+    element2_display INT AS element2Display,
+    element3_display INT AS element3Display,
+    element1_readonly TEXT AS element1ReadOnly,
+    element2_readonly TEXT AS element2ReadOnly,
+    element3_readonly TEXT AS element3ReadOnly,
+    share_text_subject TEXT AS shareTextSubject,
+    share_text_body TEXT AS shareTextBody,
+    category_id INT NOT NULL AS categoryId,
+    element_customer_number TEXT AS elementCustomerNumber,
+    FOREIGN KEY (category_id) REFERENCES lookup_presentation_category(id)
+) WITH Presentation;
+
+CREATE TABLE lookup_page_master(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    bg_image TEXT NOT NULL AS bgImage,
+    height INT NOT NULL,
+    width INT NOT NULL
+) WITH Page;
+
+CREATE TABLE lookup_section_master(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    overview_name TEXT AS overviewName
+) WITH Section;
+
+CREATE TABLE lookup_mapping_page_to_section(
+    page_id INT NOT NULL AS pageId,
+    section_id INT NOT NULL AS sectionId,
+    position_in_section INT NOT NULL AS positionInSection,
+    PRIMARY KEY (page_id, section_id),
+    FOREIGN KEY (page_id) REFERENCES lookup_page_master(id),
+    FOREIGN KEY (section_id) REFERENCES lookup_section_master(id)
+) WITH PageToSection;
+
+CREATE TABLE lookup_mapping_section_to_presentation(
+    presentation_id INT NOT NULL AS presentationId,
+    section_id INT NOT NULL AS sectionId,
+    default_position INT NOT NULL AS defaultPosition,
+    mandatory INT NOT NULL AS mandatory,
+    selected_by_default INT NOT NULL AS selectedByDefault,
+    position_fixed INT NOT NULL AS positionFixed,
+    PRIMARY KEY (presentation_id, section_id),
+    FOREIGN KEY (presentation_id) REFERENCES lookup_presentation_master(id),
+    FOREIGN KEY (section_id) REFERENCES lookup_section_master(id)
+) WITH SectionToPresentation;
+
+CREATE TABLE lookup_quick_links(
+    quick_link_id INT NOT NULL PRIMARY KEY AS quickLinkId,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    action_text TEXT NOT NULL AS actionText,
+    url TEXT NOT NULL,
+    sequence INT NOT NULL
+) WITH QuickLink;
+
+CREATE TABLE lookup_page_master_image_elements (
+    id INTEGER NOT NULL,
+    page_id INTEGER NOT NULL AS pageId,
+    top_margin INTEGER NOT NULL AS topMargin,
+    left_margin INTEGER NOT NULL AS leftMargin,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    shape TEXT NOT NULL AS shape,
+    keep_aspect_ratio INTEGER NOT NULL AS keepAspectRatio,
+    profile_image INTEGER NOT NULL AS profileImage,
+    PRIMARY KEY (id),
+    FOREIGN KEY (page_id) REFERENCES lookup_page_master(id)
+) with PageImageElement;
+
+CREATE TABLE lookup_page_master_text_elements (
+    id INTEGER NOT NULL,
+    page_id INTEGER NOT NULL AS pageId,
+    default_value TEXT NOT NULL AS defaultValue,
+    top_margin INTEGER NOT NULL AS topMargin,
+    left_margin INTEGER NOT NULL AS leftMargin,
+    right_margin INTEGER NOT NULL AS rightMargin,
+    text_alignment TEXT NOT NULL AS textAlignment,
+    font_family TEXT NOT NULL AS fontFamily,
+    font_size INTEGER NOT NULL AS fontSize,
+    font_color TEXT NOT NULL AS fontColor,
+    PRIMARY KEY (id),
+    FOREIGN KEY (page_id) REFERENCES lookup_page_master(id)
+) WITH PageTextElement;
+
+CREATE TABLE lookup_product(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    category_id INT NOT NULL AS categoryId,
+    sequence INT NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES lookup_product_category(id)
+) WITH Product;
+
+CREATE TABLE lookup_product_category(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    sequence INT NOT NULL
+) WITH ProductCategory;
+
+CREATE TABLE lookup_presentation_category(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    sequence INT NOT NULL
+) WITH PresentationCategory;
+
+CREATE TABLE lookup_mapping_product_section(
+    product_id INT NOT NULL AS productId,
+    section_id INT NOT NULL AS sectionId,
+    sequence INT NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES lookup_product(id),
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id)
+) WITH ProductSectionMapping;
+
+CREATE TABLE lookup_product_section(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    sectiontype_id INT NOT NULL AS sectionTypeId
+) WITH ProductSection;
+
+CREATE TABLE lookup_product_bulletlist_multiple(
+    id INT NOT NULL PRIMARY KEY,
+    header TEXT NOT NULL,
+    section_id INT NOT NULL AS sectionId,
+    header_description TEXT AS headerDescription,
+    points TEXT NOT NULL,
+    disclaimer TEXT,
+    sequence INT NOT NULL,
+    is_share INT AS isShare,
+    share_text TEXT,
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id)
+) WITH ProductBulletMultiple;
+
+CREATE TABLE lookup_product_bulletlist_collateral(
+    id INT NOT NULL PRIMARY KEY,
+    bulletlist_header TEXT AS bulletListHeader,
+    section_id INT NOT NULL AS sectionId,
+    bulletlist_points TEXT AS bulletListPoints,
+    bulletlist_disclaimer TEXT AS bulletListDisclaimer,
+    video_name TEXT AS videoName,
+    video_description TEXT AS videoDescription,
+    video_button_name TEXT AS videoButtonName,
+    video_url TEXT AS videoUrl,
+    video_thumbnail_url TEXT AS videoThumbnailUrl,
+    onepager_button_name TEXT AS onePagerButtonName,
+    onepager_header TEXT AS onePagerHeader,
+    onepager_url TEXT AS onePagerUrl,
+    brochure_button_name TEXT AS brochureButtonName,
+    brochure_link TEXT AS brochureLink,
+    share_bulletlist_text TEXT AS shareBulletlistText,
+    share_onepager_text TEXT AS shareOnepagerText,
+    share_video_text TEXT AS shareVideoText,
+    share_brochure_text TEXT AS shareBrochureText,
+    is_related_collateral INT AS isRelatedCollateral,
+    related_collateral_text TEXT AS relatedCollateralText,
+    is_video INT NOT NULL AS isVideo,
+    is_bullet INT NOT NULL AS isBullet,
+    is_onepager INT NOT NULL AS isOnePager,
+    is_brochure INT NOT NULL AS isBrochure,
+    is_sharing_bulletlist INT NOT NULL AS isSharingBulletList,
+    is_sharing_onepager INT NOT NULL AS isSharingOnePager,
+    is_sharing_video INT NOT NULL AS isSharingVideo,
+    is_sharing_brochure INT NOT NULL AS isSharingBrochure,
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id)
+) WITH ProductBulletCollateral;
+
+CREATE TABLE lookup_product_faq(
+    id INT NOT NULL PRIMARY KEY,
+    section_id INT NOT NULL AS sectionId,
+    question TEXT NOT NULL,
+    sequence INT NOT NULL,
+    answer TEXT,
+    video_name TEXT AS videoName,
+    video_description TEXT AS videoDescription,
+    video_url TEXT AS videoUrl,
+    video_thumbnail_url TEXT AS videoThumbnailUrl,
+    is_share INT AS isShare,
+    share_text TEXT,
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id)
+) WITH ProductFAQ;
+
+CREATE TABLE lookup_product_benefit_category(
+    id INT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT,
+    section_id INT NOT NULL AS sectionId,
+    benefits_header TEXT NOT NULL AS benefitsHeader,
+    benefits_row_header TEXT NOT NULL AS benefitsRowHeader,
+    disclaimer TEXT,
+    parameter_list TEXT AS parametersList,
+    sequence INT NOT NULL,
+    is_share INT AS isShare,
+    share_text TEXT,
+    parameter_header TEXT NOT NULL AS parameterHeader,
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id)
+) WITH ProductBenefitCategory;
+
+CREATE TABLE lookup_product_benefit(
+    id INT NOT NULL PRIMARY KEY,
+    benefit_category_id INT NOT NULL AS benefitCategoryId,
+    section_id INT NOT NULL AS sectionId,
+    name TEXT NOT NULL,
+    sequence INT NOT NULL,
+    parameter_values_list TEXT AS parameterValuesList,
+    FOREIGN KEY (section_id) REFERENCES lookup_product_section(id),
+    FOREIGN KEY (benefit_category_id) REFERENCES lookup_product_benefit_category(id)
+) WITH ProductBenefit;

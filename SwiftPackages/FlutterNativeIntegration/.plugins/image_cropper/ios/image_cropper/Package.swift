@@ -1,0 +1,31 @@
+// swift-tools-version: 5.9
+
+import PackageDescription
+
+let package = Package(
+    name: "image_cropper",
+    platforms: [
+        .iOS("12.0")
+    ],
+    products: [
+        .library(name: "image-cropper", targets: ["image_cropper"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/TimOliver/TOCropViewController.git", from: "3.2.0"),
+        .package(path: "../FlutterFramework"),
+    ],
+    targets: [
+        .target(
+            name: "image_cropper",
+            dependencies: [
+                .product(name: "TOCropViewController", package: "TOCropViewController"),
+                .product(name: "FlutterFramework", package: "FlutterFramework"),
+            ],
+            resources: [],
+            cSettings: [
+                // TODO: Update your plugin name.
+                .headerSearchPath("include/image_cropper")
+            ]
+        )
+    ]
+)

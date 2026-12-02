@@ -29,8 +29,10 @@ fails Xcode archive with a duplicate `FlutterFramework` identity.
 ### 2. Flutter build settings
 
 `SwiftPackages/FlutterNativeIntegration` (engine, plugins, Dart app) and `SwiftPackages/Scripts`
-are published on this git repo by Case A. They come in through the SharpsellCore package; the host
-still runs Flutter's scripts so Debug vs Release artifacts land in the `.app`.
+are published on this git repo by Case A. GitHub’s 100MB limit means **dSYMs** and Debug
+**kernel_blob.bin** are not in git. Release archives from the package work. Debug / Simulator
+need those files from a Case A artifact or a local `flutter build swift-package`, not from clone
+alone.
 
 1. Target → Build Settings:
    - `FLUTTER_SWIFT_PACKAGE_OUTPUT` fallback (sample locates the git checkout automatically):

@@ -1,0 +1,858 @@
+{
+  "app_bar": {
+    "actions": [
+      {
+        "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/flibdwpeProfile.png",
+        "plugin": "profile"
+      }
+    ],
+    "company_name": "",
+    "company_logo_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/ixixgaunSharpselllogowhiteBG.png",
+    "is_back_button_visible": false,
+    "is_sync_button_visible": true,
+    "background": "primarylight",
+    "font_color": "light"
+  },
+  "theme": {
+    "body_horizontal_padding": 0,
+    "body_vertical_padding": 0,
+    "grid_corner_radius": "medium",
+    "grid_shadow": "light",
+    "children_shadow": "light",
+    "default_tab_id": "tab_3"
+  },
+  "tabs": [
+    {
+      "id": "tab_1",
+      "heading": "Home",
+      "icon": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/girguvzsIconHome.png",
+      "web_background": "#FEF6F9",
+      "mobile_background": "#FEF6F9",
+      "tab_background": "white",
+      "font_color": "dark",
+      "grids": [
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "banners",
+          "override_corner_radius": true,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 0,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/ddfydmgrPitchwizbanner.png",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "banners",
+              "tags": "powerplay_home"
+            }
+          ]
+        },
+        {
+          "heading": "Product Insights at fingertips",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "description": "Showcase product USPs or process steps with contextual videos, brochures and more",
+          "hint": "Search for products",
+          "icon_url": "",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "product_bundle",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 0,
+            "bottom": 12,
+            "left": 12,
+            "right": 12
+          },
+          "widgets": []
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 3,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Notice board",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027263/SS%20Notice%20board.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Poster of the day",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770022543/SS%20POTD.png",
+              "name": "poster_of_the_day",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "My Visiting Card",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770022303/DVC.png",
+              "name": "digital_visiting_card",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 1,
+          "background": "G-#FFFFFF-#F7E8EE-TB",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "highlights",
+          "override_corner_radius": false,
+          "widgets": [
+            {
+              "background": "white",
+              "description": "This is a highlights special widget",
+              "font_color": "dark",
+              "heading": "New updates",
+              "hint": "",
+              "icon_url": "",
+              "name": "highlights",
+              "tags": "updates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_2",
+      "heading": "Sell",
+      "icon": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/crrvwcdrIconSell.png",
+      "web_background": "#FEF6F9",
+      "mobile_background": "#FEF6F9",
+      "tab_background": "white",
+      "font_color": "dark",
+      "grids": [
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 1,
+          "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/auiwmodpKnowyourcustomerBeforeyoupitch.png",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 0,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "divider",
+              "tags": "",
+              "height": 40,
+              "line_color": "transparent",
+              "line_thickness": 1
+            }
+          ]
+        },
+        {
+          "heading": "Pre-Sell",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 4,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Term Eligibility Calculator",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770024986/SS%20Term%20Eligibility%20Calculator.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Product at a Glance",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770024993/SS%20Product%20at%20a%20Glance.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Personalised Benefit Illustra...",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025002/SS%20Personalised%20Benefit%20Illustration.png",
+              "name": "bi_automation",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Withdrawal Calculator",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025005/SS%20Withdrawal%20Calculator.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 1,
+          "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/qehmbgczStayConnectedBeyondtheSale.png",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "divider",
+              "tags": "",
+              "height": 40,
+              "line_color": "transparent",
+              "line_thickness": 1
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 2,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "Upsell & Cross SellUpsell & Cross SellUpsell & Cross Sell",
+              "font_color": "dark",
+              "heading": "Upsell & Cross Sell",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025093/SS%20Upsell%20and%20cross%20sell.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "Upsell & Cross SellUpsell & Cross SellUpsell & Cross Sell",
+              "font_color": "dark",
+              "heading": "Renewal Communication",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025097/SS%20Renewal%20communication.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 1,
+          "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/vbauqydeDeepenCustomervalueaftereverysale.png",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "divider",
+              "tags": "",
+              "height": 40,
+              "line_color": "transparent",
+              "line_thickness": 1
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 2,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "Drive growth by surfacing the right opportunities at the right time",
+              "font_color": "dark",
+              "heading": "Poster of the day",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770038170/SS%20POTD.png",
+              "name": "poster_of_the_day",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "Build stronger customer connections with thoughtful, timely outreach",
+              "font_color": "dark",
+              "heading": "Greetings",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770038187/SS%20Greetings.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "banners",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/ddfydmgrPitchwizbanner.png",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "banners",
+              "tags": "powerplay_sell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_3",
+      "heading": "Learn",
+      "icon": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/cbmizisoIconLearn.png",
+      "web_background": "#FEF6F9",
+      "mobile_background": "#FEF6F9",
+      "tab_background": "white",
+      "font_color": "dark",
+      "grids": [
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "banners",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 0,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/ddfydmgrPitchwizbanner.png",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "banners",
+              "tags": "powerplay_learn"
+            }
+          ]
+        },
+        {
+          "heading": "Featured tools",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 4,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Training & Compliance",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025204/SS%20Training%20%26%20Compliance.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Insurance Concepts",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025207/SS%20Insurance%20concepts.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Sales tips: conversation starters",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025213/SS%20Sales%20tips.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Reels Corner",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025216/SS%20Reels%20corner.png",
+              "name": "insight_viewer",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 3,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Financial News",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025319/SS%20Financial%20News.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Success Mantra",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025323/SS%20Success%20Mantra.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Product Collaterals",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770025327/SS%20Product%20Collaterals.png",
+              "name": "marketing_collateral",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "left",
+          "num_columns": 1,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "highlights",
+          "override_corner_radius": false,
+          "widgets": [
+            {
+              "background": "white",
+              "description": "This is a highlights special widget",
+              "font_color": "dark",
+              "heading": "New updates",
+              "hint": "",
+              "icon_url": "",
+              "name": "highlights",
+              "tags": "expert"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_4",
+      "heading": "Recruit",
+      "icon": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/pscdrampIconRecruit.png",
+      "web_background": "#FEF6F9",
+      "mobile_background": "#FEF6F9",
+      "tab_background": "white",
+      "font_color": "dark",
+      "grids": [
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "banners",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 0,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/ddfydmgrPitchwizbanner.png",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "banners",
+              "tags": "powerplay_recruit"
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": true,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "Showcase candidates with clarity and impact",
+              "font_color": "dark",
+              "heading": "Recruitment Brochures",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027076/SS%20Recruitment%20Brochures.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "Personalized video pitches that make every introduction count",
+              "font_color": "dark",
+              "heading": "Video Pitches",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027107/SS%20Video%20pitches.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 2,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": true,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "Showcase candidates with clarity and impact",
+              "font_color": "dark",
+              "heading": "Recruitment Overview",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027137/SS%20Recruitment%20overview.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "Personalized video pitches that make every introduction count",
+              "font_color": "dark",
+              "heading": "Recruitment Collateral",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027155/SS%20Recruitment%20collateral.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tab_5",
+      "heading": "My space",
+      "icon": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/xsuwohlbIconProfile.png",
+      "web_background": "#FEF6F9",
+      "mobile_background": "#FEF6F9",
+      "tab_background": "white",
+      "font_color": "dark",
+      "grids": [
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 3,
+          "background": "transparent",
+          "has_grid_shadow": false,
+          "has_children_shadow": true,
+          "grid_type": "grid",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "My Personal Details",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027188/SS%20My%20Personal%20details.png",
+              "name": "profile",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "My Visiting Card",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027239/SS%20DVC.png",
+              "name": "digital_visiting_card",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "My Website",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027245/SS%20My%20Website.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Dashboard",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027252/SS%20Dashboard.png",
+              "name": "powerplay",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Quick Links",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027256/SS%20Quick%20Links.png",
+              "name": "quick_links",
+              "tags": ""
+            },
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "Notice board",
+              "hint": "",
+              "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/dpe/assets/1770027263/SS%20Notice%20board.png",
+              "name": "powerplay",
+              "tags": ""
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "font_color": "dark",
+          "heading_alignment": "center",
+          "num_columns": 1,
+          "background": "white",
+          "has_grid_shadow": false,
+          "has_children_shadow": false,
+          "grid_type": "highlights",
+          "override_corner_radius": false,
+          "override_child_corner_radius": false,
+          "override_margin": {
+            "top": 6,
+            "bottom": 6,
+            "left": 0,
+            "right": 0
+          },
+          "widgets": [
+            {
+              "background": "white",
+              "description": "",
+              "font_color": "dark",
+              "heading": "",
+              "hint": "",
+              "icon_url": "",
+              "name": "highlights",
+              "tags": "myspace"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "floating_widget": {
+    "font_color": "dark",
+    "plugin_name": "powertube",
+    "background": "accent_light",
+    "icon_url": "https://cdn-sharpsell-design-dev.enparadigmtech.com/smartsell/s3_utility/jwazeytnFloating.png"
+  }
+}

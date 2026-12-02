@@ -1,0 +1,6 @@
+Note to the dev -
+
+This gauge_indicator[https://pub.dev/packages/gauge_indicator] should be removed and added via pubspec.yaml file
+
+Currently we are using it via pubspec because it have some issue with super_enum package which is used in timer_challenge.
+Once timer challenge is updated to null saftey by Aman, Surya needs to remove this from local file and add it via pubspec.

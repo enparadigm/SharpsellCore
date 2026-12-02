@@ -1,0 +1,86 @@
+group 'com.enparadigm.smartsell'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    ext.kotlin_version = "2.4.0"
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.1.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url System.getenv('artifactoryRepoUrl') + System.getenv('artifactoryRepoKey')
+            credentials {
+                username = System.getenv('artifactoryUserName')
+                password = System.getenv('artifactoryUserPassword')
+            }
+            allowInsecureProtocol = true
+        }
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace = "com.enparadigm.sharpsell"
+    compileSdkVersion 37
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    defaultConfig {
+        minSdkVersion 28
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+    packagingOptions {
+        exclude("META-INF/core_release.kotlin_module")
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force("com.github.AbedElazizShe:LightCompressor:1.0.0")
+    }
+}
+
+dependencies {
+    // moengage_flutter_android 5 publishes these as versionless api() deps.
+    // The BOM has to be on this module or Gradle 9 resolves them with an empty version.
+    implementation platform("com.moengage:android-bom:2.3.1")
+    implementation platform("com.moengage:plugin-base-bom:3.1.0")
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'com.google.code.gson:gson:2.10'
+    implementation("com.squareup.okio:okio:3.4.0")
+    implementation 'io.reactivex.rxjava2:rxandroid:2.0.1'
+    // Because RxAndroid releases are few and far between, it is recommended you also
+    // explicitly depend on RxJava's latest version for bug fixes and new features.
+    implementation 'io.reactivex.rxjava2:rxjava:2.1.16'
+
+    implementation("com.github.bumptech.glide:glide:4.9.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.9.0")
+    implementation 'com.google.firebase:firebase-messaging:24.0.1'
+}

@@ -14,8 +14,7 @@ xcuserdata/
 *.xcscmblueprint
 *.hmap
 *.ipa
-# dSYMs are vendored inside artifacts/*.xcframework — do not ignore those.
-# Local build dSYMs are already covered by .build/ and DerivedData/.
+# Local build dSYMs are covered by .build/ and DerivedData/.
 timeline.xctimeline
 playground.xcworkspace
 
@@ -23,10 +22,12 @@ playground.xcworkspace
 .swiftpm/
 
 # Case A publishes SwiftPackages/ (FNI + Scripts) for git hosts.
-# Ignore only generate caches, not FlutterNativeIntegration or Scripts.
+# GitHub 100MB limit — no LFS. These still exist on disk after generate.
 SwiftPackages/.cache/
 SwiftPackages/**/.build/
 SwiftPackages/**/.swiftpm/
+SwiftPackages/**/dSYMs/
+SwiftPackages/**/kernel_blob.bin
 
 # Package.resolved is kept for reproducible builds
 
