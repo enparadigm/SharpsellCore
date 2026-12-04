@@ -2,59 +2,74 @@
 
 ## SDK Integrations
 
-There are 2 steps involved in adding the sharpsell SDK in your project.
+Add Sharpsell with Swift Package Manager only. Do not use CocoaPods and do not Embed & Sign
+`App.xcframework` or `Flutter.xcframework`.
 
-1. **Add the Sharpsell Swift Package** to the parent app
-2. **Add Sharpsell local XCFrameworks in Framework, Libraries and Embedded content** in the parent
-   app build settings.
+**Get the SDK via git.** In Xcode: File → Add Package Dependencies → paste this repo URL (not Add
+Local, not a sibling folder). Case A publishes `SwiftPackages/` on the branch/tag you select.
 
-### 1. Add the Sharpsell Swift Package
+```
+https://github.com/enparadigm/SharpsellCore.git
+```
 
-1. Add Sharpsell package [URL](https://github.com/enparadigm/SharpsellCore.git) as package
-   dependency in you parent app. 
-   For e.g - Attached the sample screenshot for your refrence (version may changes, contact sharpsell team for the latest version)
-         <img width="1161" alt="Screenshot 2022-09-26 at 8 49 31 AM" src="https://user-images.githubusercontent.com/93570040/192187441-6b09285f-967b-41a4-b953-7e40333bc4f4.png">
-2. Choose Branch in the Dependency Rule then click choose "UpTo Next Major" in the versions and add 2.5.1 as a major version,
-   then click Add Package button.This will add the sharpsell framework as a package dependency for
-   your app
+1. Add the **SharpsellCore** product to your app target.
+2. `import SharpsellCore` and call `Sharpsell.services`.
+3. Keep Flutter `prebuild` / `assemble` (they read `SwiftPackages` from Xcode’s package checkout).
 
-### 2.Add Local XCFrameworks in Framework, Libraries and Embedded content
+Do **not** also add `FlutterNativeIntegration`. This package already path-depends on it. Adding both
+fails Xcode archive with a duplicate `FlutterFramework` identity.
 
-1. Download the XCFramework from the link which is given by Sharpsell team and unzip it.
+### 1. Add SharpsellCore
 
-2. You will find debug and release folders. Inside the folders you will find the below xcframeworks
-        1.App.xcframework
-        2.Flutter.xcframework
-        3.FBLPromises.xcframework
-        4.sharpsell.xcframework
-        4. FMDB.xcframework
+1. File → Add Package Dependencies → `https://github.com/enparadigm/SharpsellCore.git`.
+2. Pick the branch/tag your Sharpsell contact gives you (must include `SwiftPackages/`).
+3. Add the **SharpsellCore** product. Do not Add Local. Do not add FNI. Do not compile `Sources/`
+   into the app.
 
-3. In order to run in iOS Simulators, we need to use debug version.So, if you are testing the app in
-   simulator then use XCFramrworks which is available in Debug Folder.
+### 2. Flutter build settings
 
-4. Use XCFrameworks which is in Release folder when sharing a build or release the app to the app
-   store. Debug frameworks will be slower compare with release framework.
+`SwiftPackages/FlutterNativeIntegration` (engine, plugins, Dart app) and `SwiftPackages/Scripts`
+are published on this git repo by Case A. GitHub’s 100MB limit means **dSYMs** and Debug
+**kernel_blob.bin** are not in git. Release archives from the package work. Debug / Simulator
+need those files from a Case A artifact or a local `flutter build swift-package`, not from clone
+alone.
 
-5. Drag and drop all four XCFramework in **Framework, Libraries and Embedded content** section in
-   project settings for your app target. All the frameworks will be added as **Embed & Sign**
-   framework by default.
+1. Target → Build Settings:
+   - `FLUTTER_SWIFT_PACKAGE_OUTPUT` fallback (sample locates the git checkout automatically):
+     `$(BUILD_DIR)/../../SourcePackages/checkouts/SharpsellCore/SwiftPackages`
+   - `ENABLE_USER_SCRIPT_SANDBOXING` = `NO`
+   - Do **not** set `FLUTTER_APPLICATION_PATH` unless every Mac has Flutter installed.
+2. Product → Scheme → Edit Scheme → Build → Pre-actions → New Run Script Action (Provide build
+   settings from your app target):
 
-Make sure all other framework are in **Embed & Sign** .
+```
+/bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" prebuild
+```
+
+3. Target → Build Phases → New Run Script Phase (uncheck Based on dependency analysis). Script:
+
+```
+/bin/sh "$FLUTTER_SWIFT_PACKAGE_OUTPUT/Scripts/flutter_integration.sh" assemble
+```
+
+Input File Lists:
+
+```
+$(FLUTTER_SWIFT_PACKAGE_OUTPUT)/Scripts/FlutterAssembleInputs.xcfilelist
+```
+
+Debug vs Release is taken from the Xcode configuration (`CONFIGURATION` / `FLUTTER_BUILD_MODE`). You
+do not swap framework folders.
 
 ## Testing sharpsell in iOS Simulators
 
-**Note:** - Not supported in 2.5.1 version due to local depdency failures. We will be fixing this in the version.
-
-In order to run in iOS Simulators, we need to use debug version.So, if you are testing the app in
-simulator then use XCFramrworks which is available in Debug Folder and replace those into the
-project as mentioned above.
-
-**Note:** Make sure we are using release frameworks when sharing a build or release the app to the
-app store. Debug frameworks will be slower compare with release framework.
+Run the **Debug** configuration. The assemble script copies Debug Flutter artifacts. Use **Release**
+for App Store / TestFlight archives.
 
 ## SDK functions
 
-**Note:** `Import SharpsellCore` in the class or struct where ever you are trying access Sharpsell.
+**Note:** Add the **SharpsellCore** package product, then `import SharpsellCore` and use
+`Sharpsell.services`.
 
 Make sure to call `createSmartSellEngine` and then `initialize` before calling any other SDK
 functions.

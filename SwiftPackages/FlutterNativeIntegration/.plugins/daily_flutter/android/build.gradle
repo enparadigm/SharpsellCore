@@ -1,0 +1,100 @@
+group 'co.daily.daily_flutter'
+version '1.0-SNAPSHOT'
+
+buildscript {
+    ext.kotlin_version = '2.2.20'
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://plugins.gradle.org/m2/" }
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // The shim serializes daily-android's models straight to the channel. Needed in this
+        // module too: without the compiler plugin the reified Json.encodeToString(value) does
+        // not resolve, even though every @Serializable class it touches is declared elsewhere.
+        classpath "org.jetbrains.kotlin:kotlin-serialization:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'org.jetbrains.kotlin.plugin.serialization'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+// The daily-android release this plugin binds to: "daily-android" in ../native-sdk-versions.json.
+//
+// Not the plugin's own version, though the numbers can coincide. daily-android is released
+// from its own pipeline, and the pin names the release whose changes the plugin needs -- one
+// that may not be out yet while the plugin is developed against daily-android's sources. By the
+// time the plugin is released it has to be published; daily-flutter-prerelease checks it.
+//
+// Read with an explicit check because failing here is unusually confusing: a project that
+// aborts during evaluation still gets its evaluation listeners notified, so Gradle reports a
+// second failure -- an NPE from Flutter's listener and "does not specify `compileSdk`" from
+// AGP -- which reads like a broken android block and buries the real cause above it.
+def nativeSdkVersionsFile = file("${projectDir}/../native-sdk-versions.json")
+def pinnedDailyAndroidVersion = nativeSdkVersionsFile.exists()
+        ? new groovy.json.JsonSlurper().parse(nativeSdkVersionsFile)['daily-android']
+        : null
+if (!project.hasProperty('dailyAndroidVersion') && !pinnedDailyAndroidVersion) {
+    throw new GradleException(
+            "daily_flutter: no \"daily-android\" version in ${nativeSdkVersionsFile}.\n" +
+            "This file pins the daily-ios/daily-android releases and must ship inside the " +
+            "published plugin; `make package` copies it to the package root. If you are " +
+            "building a packaged plugin, repackage it. Otherwise pass -PdailyAndroidVersion=" +
+            "<version> to override.\n" +
+            "Any error below about `compileSdk` or a NullPointerException is a consequence " +
+            "of this, not a separate problem.")
+}
+
+ext.dailyAndroidVersion = project.findProperty('dailyAndroidVersion') ?: pinnedDailyAndroidVersion
+
+android {
+    compileSdkVersion 35
+    namespace 'co.daily.daily_flutter'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 24
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+        }
+        debug {
+            minifyEnabled true
+        }
+    }
+}
+
+dependencies {
+
+    // The release coordinate, always. During development the example app's settings.gradle
+    // substitutes this for the daily-android project next door, so a plugin build compiles
+    // daily-android from source and nothing here has to know which mode it is in.
+    implementation "co.daily:client:$dailyAndroidVersion"
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3'
+}

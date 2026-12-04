@@ -1,0 +1,21 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        enabled: true
+        generate_for:
+          include:
+            - lib/smartsell/models/network/**.dart
+            - lib/smartsell/network/timer_challenge_models/**.dart
+            - lib/smartsell/features/commwiz/models/network/**.dart
+            - lib/smartsell/features/sharpsell_enablement/models/**.dart
+            - lib/smartsell/app/config/config.dart
+        options:
+          explicit_to_json: true
+          include_if_null: false
+      freezed|freezed:
+        enabled: true
+      retrofit_generator:
+        enabled: true
+      drift_dev:
+        enabled: true

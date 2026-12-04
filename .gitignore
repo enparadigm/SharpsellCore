@@ -14,13 +14,21 @@ xcuserdata/
 *.xcscmblueprint
 *.hmap
 *.ipa
-# dSYMs are vendored inside artifacts/*.xcframework — do not ignore those.
-# Local build dSYMs are already covered by .build/ and DerivedData/.
+# Local build dSYMs are covered by .build/ and DerivedData/.
 timeline.xctimeline
 playground.xcworkspace
 
-# Swift Package Manager
+# Swift Package Manager (local resolve caches)
 .swiftpm/
+
+# Case A publishes SwiftPackages/ (FNI + Scripts) for git hosts.
+# GitHub 100MB limit — no LFS. These still exist on disk after generate.
+SwiftPackages/.cache/
+SwiftPackages/**/.build/
+SwiftPackages/**/.swiftpm/
+SwiftPackages/**/dSYMs/
+SwiftPackages/**/kernel_blob.bin
+
 # Package.resolved is kept for reproducible builds
 
 # JetBrains / AppCode

@@ -1,0 +1,168 @@
+name: sharpsell
+description: Sharpsell Plugin
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+  flutter: ">=3.32.8"
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audio_session: ^0.2.4
+  cached_network_image: ^4.0.6
+  camera: ^0.12.2
+  # 7.3.2 needs nm 0.6 / dbus 0.8. geolocator_linux and wakelock 1.8.0 only allow dbus 0.7.
+  connectivity_plus: 7.3.1
+  flutter_contacts: ^2.6.0
+  crop_your_image: ^2.0.1
+  crypto: ^3.0.2
+  drift: ^2.35.3
+  email_validator: ^3.0.0
+  event_bus: ^2.0.0
+  # Match baseapp. 5.1.0 stays on 5.x so messaging links the local
+  # firebase_core SPM product instead of duplicating FLTFirebaseCorePlugin.
+  firebase_core: 5.1.0
+  flutter_native_contact_picker: ^0.0.12
+  file_picker: ^13.1.0
+  chewie: ^1.17.4
+  flutter_cache_manager: ^3.4.6
+  flutter_widget_from_html_core: ^0.17.4
+  flutter_localizations:
+    sdk: flutter
+  flutter_svg: ^2.3.2
+  fluttertoast: ^10.0.2
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  go_router: ^18.1.2
+  image_cropper: ^13.0.0
+  image_gallery_saver_plus: ^5.0.0
+  image_picker: ^1.1.2
+  image_picker_android: ^0.8.12+21
+  image_picker_platform_interface: ^2.10.1
+  just_audio: ^0.10.6
+  logger: ^2.0.2+1
+  lottie: ^3.8.0
+  path: ^1.8.2
+  path_provider: ^2.1.6
+  pdf: ^3.13.1
+  pdfx: ^2.11.0 #sharpsell upgrade
+  percent_indicator: ^4.2.2
+  permission_handler: ^13.0.2
+  photo_view: ^0.15.0
+  #  pie_chart: ^5.3.2
+  pointer_interceptor: ^0.10.1
+  provider: ^6.0.3
+  retrofit: ^4.10.0
+  rxdart: ^0.28.0
+  screenshot: ^3.0.0
+  sentry_flutter: ^10.2.0
+  sentry_dio: ^10.2.0
+  share_plus: ^13.3.0
+  shared_preferences: ^2.0.15
+  universal_html: ^2.3.0 #unkown platforms
+  universal_platform: ^1.0.0+1
+  url_launcher: ^6.2.5
+  # 2.9.2 inverted aspect ratio in Pitchwiz and Insights. Re-check playback after this bump.
+  video_player: ^2.14.1
+  wakelock_plus: 1.8.0
+  # 6.x needs webview_flutter_android 4, and webviewx_plus 0.5.x only allows 3.x.
+  # 5.2.1+ has the same conflict. 5.2.0 is the newest iframe that still resolves.
+  youtube_player_iframe: 5.2.0
+  # Design library (v0.1.6) only allows google_fonts ^6.3.3. 6.3.3 is the newest 6.x.
+  google_fonts: ^6.3.3
+  sharpsell_fonts:
+    path: ../sharpsell_helper_modules/sharpsell_fonts
+  # 0.5.1+1 needs web 0.5. drift 2.35 needs web 1. 0.5.1 is the newest that resolves.
+  webviewx_plus: 0.5.1
+  # 6.2.0-beta.3 is newer than the latest stable (6.1.5).
+  flutter_inappwebview: 6.2.0-beta.3
+  open_file: ^4.0.0
+  app_links: ^7.2.2
+  # 11.0.0 / android 6.0.0 pulls MoEngage Gradle plugin 2.0.0, which needs JVM 19.
+  # This repo stays on Java 17, so 10.9.0 / android 5.0.0 is the newest pair that compiles.
+  moengage_flutter: 10.9.0
+  # SharpsellPlugin.kt calls MoEInitializer. Flutter only compiles that
+  # plugin into :sharpsell when this Android implementation is direct.
+  moengage_flutter_android: 5.0.0
+  equatable: ^3.0.0
+  carousel_slider: ^5.0.0
+  dots_indicator: ^5.0.0
+  # 3.0 deletes the widget API (enabled, Devices). Previews still use that widget.
+  device_preview: 1.3.1
+  line_awesome_flutter: ^3.0.1
+  http: ^1.2.0
+  # 5.15 ships a Swift package. 5.15.1 also fixes layoutPdf hanging in App Store
+  # builds linked through Swift Package Manager. Needs xml 7 (see root override).
+  printing: ^5.15.1
+  htmltopdfwidgets: ^2.2.0
+  mime: ^2.0.0
+  appcheck: ^1.5.3
+  encrypter_plus: ^5.1.0
+  package_info_plus: ^10.0.0
+  flutter_web_auth_2: ^5.0.0
+  device_info_plus: ^13.0.0
+
+  sharpsell_design_library:
+    git:
+      url: https://github.com/enparadigm/sharpsell-design-library.git
+      ref: v0.1.7
+
+  sharpsell_superset:
+    path: ../sharpsell_feature_modules/sharpsell_superset
+
+  sharpsell_launchpad:
+    path: ../sharpsell_feature_modules/sharpsell_launchpad
+  sharpsell_insights:
+    path: ../sharpsell_feature_modules/sharpsell_insights
+  sharpsell_copilot:
+    path: ../sharpsell_feature_modules/sharpsell_copilot
+  sharpsell_bi_automation:
+    path: ../sharpsell_feature_modules/sharpsell_bi_automation
+  sharpsell_timer_challenge:
+    path: ../sharpsell_feature_modules/sharpsell_timer_challenge
+  sharpsell_pitchwiz:
+    path: ../sharpsell_feature_modules/sharpsell_pitchwiz
+
+dev_dependencies:
+  build_runner: ^2.17.1
+  drift_dev: ^2.35.2
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  lint: ^2.14.0
+  retrofit_generator: ^10.3.2
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/commwiz/
+    - assets/gif/
+    - assets/animations/
+    - assets/demo/
+    - assets/configurable_icons/
+    - assets/company_specific_images/
+    - assets/company_specific_raw_files/
+    - assets/analytics_dashboard/
+    - assets/leadgen/images/
+    - assets/video_challenge/images/
+    - assets/video_challenge/images/open_challenge_banners/
+    - assets/js/
+    - assets/raw/
+
+  plugin:
+    platforms:
+      android:
+        package: com.enparadigm.sharpsell
+        pluginClass: SharpsellPlugin
+      ios:
+        pluginClass: SharpsellPlugin
+
+flutter_intl:
+  enabled: true
