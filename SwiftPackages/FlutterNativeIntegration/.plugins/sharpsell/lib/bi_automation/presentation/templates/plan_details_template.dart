@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/dotted_decoration.dart';
@@ -9,7 +10,7 @@ import 'package:sharpsell/bi_automation/presentation/templates/bi_base_template.
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_footer.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class PlanDetailsTemplate extends BIBaseTemplate {
@@ -94,7 +95,7 @@ class PlanDetailsTemplate extends BIBaseTemplate {
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.all(
-                    SmartsellSpacingConstants.spacing16,
+                    AppSpacing.spacing16,
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +103,7 @@ class PlanDetailsTemplate extends BIBaseTemplate {
                       Flexible(
                         child: Padding(
                           padding: EdgeInsets.only(
-                            right: SmartsellSpacingConstants.spacing8,
+                            right: AppSpacing.spacing8,
                           ),
                           child: customerDetailView(context),
                         ),
@@ -110,7 +111,7 @@ class PlanDetailsTemplate extends BIBaseTemplate {
                       Flexible(
                         child: Padding(
                           padding: EdgeInsets.only(
-                            left: SmartsellSpacingConstants.spacing8,
+                            left: AppSpacing.spacing8,
                           ),
                           child: policyDetailView(context),
                         ),
@@ -140,14 +141,14 @@ class PlanDetailsTemplate extends BIBaseTemplate {
               .copyWith(color: context.theme.secondaryLight),
         ),
         SizedBox(
-          height: SmartsellSpacingConstants.spacing8,
+          height: AppSpacing.spacing8,
         ),
         Divider(
           color: context.theme.secondaryLight,
           thickness: 2,
         ),
         SizedBox(
-          height: SmartsellSpacingConstants.spacing8,
+          height: AppSpacing.spacing8,
         ),
         ...?customerDetails?.map(
           (e) => labelWithValueTile(
@@ -178,14 +179,14 @@ class PlanDetailsTemplate extends BIBaseTemplate {
               .copyWith(color: context.theme.accentDark),
         ),
         SizedBox(
-          height: SmartsellSpacingConstants.spacing8,
+          height: AppSpacing.spacing8,
         ),
         Divider(
           color: context.theme.accentDark,
           thickness: 2,
         ),
         SizedBox(
-          height: SmartsellSpacingConstants.spacing8,
+          height: AppSpacing.spacing8,
         ),
         ...?policyDetails?.map(
           (e) => labelWithValueTile(
@@ -207,7 +208,7 @@ class PlanDetailsTemplate extends BIBaseTemplate {
   }) {
     return Padding(
       padding:
-          EdgeInsets.symmetric(vertical: SmartsellSpacingConstants.spacing8),
+          EdgeInsets.symmetric(vertical: AppSpacing.spacing8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -217,7 +218,7 @@ class PlanDetailsTemplate extends BIBaseTemplate {
                 .copyWith(fontWeight: FontWeight.normal),
           ),
           SizedBox(
-            height: SmartsellSpacingConstants.spacing2,
+            height: AppSpacing.spacing2,
           ),
           Text(
             '$value',
@@ -225,12 +226,12 @@ class PlanDetailsTemplate extends BIBaseTemplate {
                 .copyWith(color: valueFontColor),
           ),
           SizedBox(
-            height: SmartsellSpacingConstants.spacing4,
+            height: AppSpacing.spacing4,
           ),
           Container(
             decoration:
                 DottedDecoration(color: context.theme.black, dash: [3, 2]),
-            height: SmartsellSpacingConstants.spacing2,
+            height: AppSpacing.spacing2,
           ),
         ],
       ),

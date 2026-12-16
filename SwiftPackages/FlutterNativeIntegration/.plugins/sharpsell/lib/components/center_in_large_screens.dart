@@ -8,7 +8,7 @@ class CenterInLargeScreen extends StatelessWidget {
   final Widget child;
   final int flex;
 
-  const CenterInLargeScreen({Key? key, required this.child, this.flex = 30})
+  const CenterInLargeScreen({required this.child, Key? key, this.flex = 30})
       : super(key: key);
 
   @override
@@ -25,28 +25,5 @@ class CenterInLargeScreen extends StatelessWidget {
         ],
       );
     }
-  }
-}
-
-/// [PreferredSizeWidget] that centers its [child] on large screens,
-/// suitable for use as an [AppBar]'s `bottom` or `flexibleSpace`.
-class CenterToolbarInLargeScreen extends StatelessWidget
-    implements PreferredSizeWidget {
-  final Widget child;
-  @override
-  final Size preferredSize;
-
-  const CenterToolbarInLargeScreen({
-    Key? key,
-    required this.child,
-    this.preferredSize = const Size(double.infinity, kToolbarHeight),
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return PreferredSize(
-      preferredSize: preferredSize,
-      child: CenterInLargeScreen(child: child),
-    );
   }
 }

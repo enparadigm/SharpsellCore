@@ -696,6 +696,11 @@ class DeepLinking {
     AppRouter.rdRoleplayMappingsList,
     AppRouter.rdReviewUser,
 
+    // === Product Bundle Routes ===
+    // Listing + nested product details (`/productBundle/:id/productDetails/...`)
+    AppRouter.productBundle,
+    AppRouter.productDetails,
+
     // === MF Sales Bundle Routes ===
     // Data Source: API-based - SharpsellApiService().restClient.getFundDetails()
     AppRouter.mfSalesBundle,

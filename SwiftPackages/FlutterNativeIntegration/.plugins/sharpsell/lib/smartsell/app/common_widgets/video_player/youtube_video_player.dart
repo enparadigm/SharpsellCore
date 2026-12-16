@@ -13,6 +13,7 @@ import 'package:sharpsell/smartsell/app/common_widgets/video_player/s3_video_pla
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
 import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
 import 'package:sharpsell/standard_components/standard_mobile_app_bar.dart';
+import 'package:universal_html/html.dart' as html;
 import 'package:universal_platform/universal_platform.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
@@ -69,6 +70,7 @@ class YoutubeVideoPlayer extends StatefulWidget {
 class _YoutubeVideoPlayerState extends State<YoutubeVideoPlayer> {
   YoutubePlayerController? _controller;
   StreamSubscription<YoutubePlayerValue>? _playerSub;
+  StreamSubscription<html.KeyboardEvent>? _webKeys;
   bool _didHandleEnd = false;
   bool _isMuted = false;
 
@@ -118,6 +120,15 @@ class _YoutubeVideoPlayerState extends State<YoutubeVideoPlayer> {
       ),
     );
     _controller?.unMute();
+    if (UniversalPlatform.isWeb) {
+      _webKeys = html.window.onKeyDown.listen((event) {
+        if (event.keyCode != 77) return;
+        final controller = _controller;
+        if (controller == null) return;
+        event.preventDefault();
+        unawaited(_toggleMute(controller));
+      });
+    }
     _playerSub = _controller?.listen((event) {
       if (event.playerState == PlayerState.ended && !_didHandleEnd) {
         _didHandleEnd = true;
@@ -150,6 +161,7 @@ class _YoutubeVideoPlayerState extends State<YoutubeVideoPlayer> {
 
   @override
   void dispose() {
+    _webKeys?.cancel();
     _playerSub?.cancel();
     if (!widget.embedded) {
       _returnToPreviousOrientation();

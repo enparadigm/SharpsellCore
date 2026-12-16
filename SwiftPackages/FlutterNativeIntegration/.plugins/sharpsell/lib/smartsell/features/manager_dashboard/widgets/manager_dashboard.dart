@@ -42,7 +42,7 @@ class ManagerDashboard extends StatefulWidget {
 class _ManagerDashboardState extends State<ManagerDashboard> with TickerProviderStateMixin {
   late TabController tabController;
   bool isInitialised = false;
-  String baseUrlHost = "";
+  String baseUrlHost = '';
 
   @override
   void initState() {
@@ -375,7 +375,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
                         height: 40,
                         child: Center(
                           child: Text(
-                            category.name ?? "",
+                            category.name ?? '',
                             style: context.theme.textTheme.heading3Dark.copyWith(
                               color: isSelected
                                   ? context.theme.brandSecondaryLight
@@ -436,7 +436,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
                   },
                   primary: isSelected ? context.theme.brandSecondaryLight : context.theme.white,
                   side: BorderSide(color: context.theme.brandSecondaryLight),
-                  text: category.title ?? "",
+                  text: category.title ?? '',
                   textStyle: isSelected
                       ? context.theme.textTheme.heading3Light.copyWith(color: context.theme.white)
                       : context.theme.textTheme.heading4Dark
@@ -500,7 +500,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
         return SupersetDashboardView(
           embedId: embedId,
           dio: DioClient.dio,
-          baseUrl: SharpsellPreference().getConfig()?.baseUrl ?? "",
+          baseUrl: SharpsellPreference().getConfig()?.baseUrl ?? '',
           dashboardCategory: model.selectedDashboard?.name ?? '',
           dashboardName: _selectedSubDashboardTitle(model),
         );
@@ -515,8 +515,8 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
                     .where((element) => element.id == model.selectedSubID)
                     .first
                     .embedUrl ??
-                "")
-            : (SharpsellPreference().getConfig()?.baseUrl ?? "") + model.reactUrl + model.embedId,
+                '')
+            : (SharpsellPreference().getConfig()?.baseUrl ?? '') + model.reactUrl + model.embedId,
       ),
     );
   }
@@ -530,7 +530,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
       return WebViewX(
         height: constraint.maxHeight,
         width: constraint.maxWidth,
-        initialContent: "$url&platform=web",
+        initialContent: '$url&platform=web',
         initialSourceType: SourceType.url,
         webSpecificParams: const WebSpecificParams(
           webAllowFullscreenContent: false,
@@ -542,19 +542,19 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
 
           ///Data which will be stored in cookies
           final Map<String, dynamic> loginData = {
-            "access_token": loginResponse!.accessToken,
-            "refresh_token": loginResponse.refreshToken,
+            'access_token': loginResponse!.accessToken,
+            'refresh_token': loginResponse.refreshToken,
           };
-          final String data = json.encode(loginData).replaceAll("\"", "\\\"");
+          final String data = json.encode(loginData).replaceAll('"', '\\"');
           await controller
               .evalRawJavascript(
             "document.cookie = 'login_response=$data;domain=$baseUrlHost;path=/;secure'",
             inGlobalContext: true,
           )
               .then((value) async {
-            Log.i("Sharpsell - Cookie set successfully and value is $value");
+            Log.i('Sharpsell - Cookie set successfully and value is $value');
             controller.loadContent(
-              "$url&platform=web",
+              '$url&platform=web',
             );
           });
         },
@@ -564,7 +564,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
         initialUrlRequest: URLRequest(
           url: WebUri.uri(
             Uri.parse(
-              "$url&platform=mobile",
+              '$url&platform=mobile',
             ),
           ),
         ),
@@ -591,7 +591,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
                 RestClient.propAccessToken: loginResponse!.accessToken,
                 RestClient.propRefreshToken: loginResponse.refreshToken,
               };
-              final String data = json.encode(loginData).replaceAll("\\\\", "\\");
+              final String data = json.encode(loginData).replaceAll('\\\\', '\\');
               // return data to the JavaScript side!
               return data;
             },
@@ -633,7 +633,7 @@ class _ManagerDashboardState extends State<ManagerDashboard> with TickerProvider
                 RestClient.propRefreshToken: loginResponse.refreshToken,
               };
 
-              final String data = json.encode(loginData).replaceAll("\\\\", "\\");
+              final String data = json.encode(loginData).replaceAll('\\\\', '\\');
               return data;
             },
           );

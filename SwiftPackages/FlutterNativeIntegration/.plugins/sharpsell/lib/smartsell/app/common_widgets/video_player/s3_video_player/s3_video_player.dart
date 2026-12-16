@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sharpsell/router/router_commands.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/device_type.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
-import 'package:sharpsell/smartsell/app/common_widgets/video_player/s3_video_player/s3_chewie_player_controls.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
 import 'package:sharpsell/standard_components/standard_mobile_app_bar.dart';
 import 'package:universal_html/html.dart' as html;
@@ -26,8 +26,6 @@ class S3VideoPlayer extends StatefulWidget {
   final bool isFromFullscreenPopup;
   final bool showCloseButton;
   final bool shouldAllowVideoRotation;
-
-  /// Extra bottom inset on mobile when share UI is shown (e.g. [FullScreenPopup.isShareable]).
   final bool extraBottomSpacingForMobileShare;
   final bool showMuteButton;
   final bool showFullscreenButton;
@@ -35,7 +33,7 @@ class S3VideoPlayer extends StatefulWidget {
   const S3VideoPlayer({
     required this.url,
     this.onVideoEnd,
-    this.heading = "",
+    this.heading = '',
     this.verticalOrientation = false,
     this.disableVideoSeeking = false,
     this.isAutoplayEnabled = true,
@@ -56,13 +54,18 @@ class S3VideoPlayer extends StatefulWidget {
 }
 
 class S3VideoPlayerState extends State<S3VideoPlayer> {
-  late VideoPlayerController _videoPlayerController;
-  ChewieController? _chewieController;
+  late final VideoPlayerController _player;
+  ChewieController? _chewie;
   OverlayEntry? _fullscreenOverlay;
   bool _isFullscreen = false;
   bool _didFireOnEnd = false;
-  final ValueNotifier<int> _showControlsTick = ValueNotifier<int>(0);
-  StreamSubscription<html.KeyboardEvent>? _webKeySubscription;
+  StreamSubscription<html.KeyboardEvent>? _webKeys;
+
+  bool get _showClose =>
+      widget.showCloseButton ||
+      (DeviceType().isPhone && !widget.isFromFullscreenPopup) ||
+      _isFullscreen;
+  bool get _showFs => widget.showFullscreenButton && !UniversalPlatform.isWeb;
 
   @override
   void initState() {
@@ -70,58 +73,58 @@ class S3VideoPlayerState extends State<S3VideoPlayer> {
     Log.i(
       'Sharpsell - S3VideoPlayer disableVideoSeeking: ${widget.disableVideoSeeking}, url: ${widget.url}',
     );
-    if (DeviceType().isPhone && widget.shouldAllowVideoRotation) {
-      SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.leanBack);
-    } else if (DeviceType().isPhone && widget.shouldChangeOrientation) {
-      SystemChrome.setPreferredOrientations([
-        if (widget.verticalOrientation)
-          DeviceOrientation.portraitUp
-        else
-          DeviceOrientation.landscapeLeft,
-      ]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.leanBack);
-    }
-
-    _videoPlayerController = VideoPlayerController.networkUrl(Uri.parse(widget.url));
-    _videoPlayerController.addListener(_onPlayerValue);
-    _chewieController = ChewieController(
-      videoPlayerController: _videoPlayerController,
-      autoInitialize: true,
-      autoPlay: false,
-      looping: false,
-      allowFullScreen: false,
-      allowMuting: true,
-      showOptions: false,
-      allowPlaybackSpeedChanging: false,
-      showControls: true,
-      draggableProgressBar: !widget.disableVideoSeeking,
-      customControls: S3ChewiePlayerControls(
-        disableVideoSeeking: widget.disableVideoSeeking,
-        showCloseButton:
-            (DeviceType().isPhone && !widget.isFromFullscreenPopup) || widget.showCloseButton,
-        extraBottomSpacingForMobileShare: widget.extraBottomSpacingForMobileShare,
-        showMuteButton: widget.showMuteButton,
-        showFullscreenButton: widget.showFullscreenButton,
-        showControlsTick: _showControlsTick,
-        isOverlayFullscreen: () => _isFullscreen,
-        onToggleOverlayFullscreen: _toggleOverlayFullscreen,
-      ),
-    );
-
+    _applyPhoneOrientation(entering: true);
+    _player = VideoPlayerController.networkUrl(Uri.parse(widget.url))..addListener(_onPlayerValue);
+    unawaited(_open());
     if (UniversalPlatform.isWeb) {
-      _webKeySubscription = html.window.onKeyDown.listen(_handleWebKey);
+      _webKeys = html.window.onKeyDown.listen(_onWebKey);
     }
-    // Keep the screen awake while the player is mounted (Flick did this by default).
     WakelockPlus.enable();
   }
 
+  Future<void> _open() async {
+    try {
+      await _player.initialize();
+    } catch (error, stackTrace) {
+      Log.e('Sharpsell - S3VideoPlayer failed to initialize ${widget.url}', error, stackTrace);
+    }
+    if (!mounted || !_player.value.isInitialized) return;
+    final ratio = _player.value.aspectRatio;
+    setState(() {
+      _chewie = ChewieController(
+        videoPlayerController: _player,
+        autoInitialize: false,
+        autoPlay: widget.isAutoplayEnabled,
+        looping: false,
+        allowFullScreen: false,
+        allowMuting: widget.showMuteButton,
+        showOptions: false,
+        allowPlaybackSpeedChanging: false,
+        allowDoubleTapSeek: !widget.disableVideoSeeking,
+        aspectRatio: ratio > 0 ? ratio : 16 / 9,
+        draggableProgressBar: !widget.disableVideoSeeking,
+        additionalControls: (_showClose || _showFs) ? _chrome : null,
+        // Adaptive iOS/web controls do not double-tap seek (Cupertino / desktop).
+        customControls: const MaterialControls(),
+      );
+    });
+  }
+
+  List<Widget> _chrome(BuildContext context) => [
+    if (_showClose)
+      IconButton(
+        onPressed: () => RouterCommands.pop(context),
+        icon: const Icon(Icons.close_rounded, color: Colors.white),
+      ),
+    if (_showFs)
+      IconButton(
+        onPressed: _toggleFullscreen,
+        icon: Icon(_isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen, color: Colors.white),
+      ),
+  ];
+
   void _onPlayerValue() {
-    final value = _videoPlayerController.value;
+    final value = _player.value;
     if (!value.isInitialized || value.duration <= Duration.zero) return;
     final ended = value.position >= value.duration;
     if (ended && !_didFireOnEnd) {
@@ -132,156 +135,139 @@ class S3VideoPlayerState extends State<S3VideoPlayer> {
     }
   }
 
-  void _bumpControls() {
-    _showControlsTick.value++;
-  }
+  bool _isEnded(VideoPlayerValue value) =>
+      value.isInitialized &&
+      value.duration > Duration.zero &&
+      value.position >= value.duration - const Duration(milliseconds: 400);
 
-  Future<void> _handleWebKey(html.KeyboardEvent event) async {
-    if (!_videoPlayerController.value.isInitialized) return;
-    final chewie = _chewieController;
+  Future<void> _onWebKey(html.KeyboardEvent event) async {
+    if (!_player.value.isInitialized) return;
+    final chewie = _chewie;
     if (chewie == null) return;
-
-    if (event.keyCode == 70) {
-      // disable full screen toggle
-      event.preventDefault();
-    } else if (event.keyCode == 77) {
-      event.preventDefault();
-      final volume = _videoPlayerController.value.volume;
-      await chewie.setVolume(volume == 0 ? 1 : 0);
-      _bumpControls();
-    } else if (!widget.disableVideoSeeking && event.keyCode == 39) {
-      event.preventDefault();
-      await _seekBy(const Duration(seconds: 10));
-      _bumpControls();
-    } else if (!widget.disableVideoSeeking && event.keyCode == 37) {
-      event.preventDefault();
-      await _seekBy(const Duration(seconds: -10));
-      _bumpControls();
-    } else if (event.keyCode == 32) {
-      event.preventDefault();
-      await _togglePlay(chewie);
-      _bumpControls();
-    } else if (event.keyCode == 38) {
-      event.preventDefault();
-      final next = (_videoPlayerController.value.volume + 0.05).clamp(0.0, 1.0);
-      await chewie.setVolume(next);
-      _bumpControls();
-    } else if (event.keyCode == 40) {
-      event.preventDefault();
-      final next = (_videoPlayerController.value.volume - 0.05).clamp(0.0, 1.0);
-      await chewie.setVolume(next);
-      _bumpControls();
+    switch (event.keyCode) {
+      case 70:
+        event.preventDefault();
+      case 77:
+        event.preventDefault();
+        await chewie.setVolume(_player.value.volume == 0 ? 1 : 0);
+      case 39:
+        if (widget.disableVideoSeeking) return;
+        event.preventDefault();
+        await _seekBy(const Duration(seconds: 10));
+      case 37:
+        if (widget.disableVideoSeeking) return;
+        event.preventDefault();
+        await _seekBy(const Duration(seconds: -10));
+      case 32:
+        event.preventDefault();
+        await _togglePlay(chewie);
+      case 38:
+        event.preventDefault();
+        await chewie.setVolume((_player.value.volume + 0.05).clamp(0.0, 1.0));
+      case 40:
+        event.preventDefault();
+        await chewie.setVolume((_player.value.volume - 0.05).clamp(0.0, 1.0));
     }
   }
 
   Future<void> _seekBy(Duration offset) async {
-    final current = _videoPlayerController.value.position;
-    var next = current + offset;
+    var next = _player.value.position + offset;
     if (next < Duration.zero) next = Duration.zero;
-    final duration = _videoPlayerController.value.duration;
+    final duration = _player.value.duration;
     if (duration > Duration.zero && next > duration) next = duration;
-    await _chewieController?.seekTo(next);
+    await _chewie?.seekTo(next);
   }
 
   Future<void> _togglePlay(ChewieController chewie) async {
-    final value = _videoPlayerController.value;
-    final ended = value.isInitialized &&
-        value.duration > Duration.zero &&
-        value.position >= value.duration - const Duration(milliseconds: 400);
-    if (ended) {
-      await _videoPlayerController.seekTo(Duration.zero);
+    if (_isEnded(_player.value)) {
+      await _player.seekTo(Duration.zero);
       await chewie.play();
     } else {
       chewie.togglePause();
     }
   }
 
-  void _toggleOverlayFullscreen() {
+  void _toggleFullscreen() {
     if (_isFullscreen) {
-      _removeFullscreenOverlay();
-    } else {
-      _insertFullscreenOverlay();
+      _fullscreenOverlay?.remove();
+      _fullscreenOverlay = null;
+      if (mounted) {
+        setState(() => _isFullscreen = false);
+      } else {
+        _isFullscreen = false;
+      }
+      return;
     }
-  }
-
-  void _insertFullscreenOverlay() {
-    setState(() {
-      _isFullscreen = true;
-    });
+    setState(() => _isFullscreen = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _fullscreenOverlay != null) return;
-      final chewie = _chewieController;
-      if (chewie == null) return;
+      if (!mounted || _fullscreenOverlay != null || _chewie == null) return;
       _fullscreenOverlay = OverlayEntry(
-        builder: (overlayContext) {
-          return Material(
-            color: Colors.black,
-            child: Chewie(controller: chewie),
-          );
-        },
+        builder: (_) => Material(color: Colors.black, child: Chewie(controller: _chewie!)),
       );
       Overlay.of(context, rootOverlay: true).insert(_fullscreenOverlay!);
     });
   }
 
-  void _removeFullscreenOverlay() {
-    _fullscreenOverlay?.remove();
-    _fullscreenOverlay = null;
-    if (mounted) {
-      setState(() {
-        _isFullscreen = false;
-      });
-    } else {
-      _isFullscreen = false;
+  void _applyPhoneOrientation({required bool entering}) {
+    if (!DeviceType().isPhone) return;
+    if (entering) {
+      if (widget.shouldAllowVideoRotation) {
+        SystemChrome.setPreferredOrientations([
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]);
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.leanBack);
+      } else if (widget.shouldChangeOrientation) {
+        SystemChrome.setPreferredOrientations([
+          if (widget.verticalOrientation)
+            DeviceOrientation.portraitUp
+          else
+            DeviceOrientation.landscapeLeft,
+        ]);
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.leanBack);
+      }
+      return;
+    }
+    if (widget.shouldChangeOrientation || widget.shouldAllowVideoRotation) {
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: SystemUiOverlay.values);
     }
   }
 
   @override
   void dispose() {
     WakelockPlus.disable();
-    _webKeySubscription?.cancel();
+    _webKeys?.cancel();
     _fullscreenOverlay?.remove();
-    _fullscreenOverlay = null;
-    _videoPlayerController.removeListener(_onPlayerValue);
-    _chewieController?.dispose();
-    _videoPlayerController.dispose();
-    _showControlsTick.dispose();
-    // shouldAllowVideoRotation locks the phone without shouldChangeOrientation.
-    // Restore portrait in that case too, or the next screen stays rotatable.
-    if (widget.shouldChangeOrientation ||
-        (DeviceType().isPhone && widget.shouldAllowVideoRotation)) {
-      SystemChrome.setPreferredOrientations([
-        if (DeviceType().isPhone) DeviceOrientation.portraitUp,
-      ]);
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: SystemUiOverlay.values);
-    }
+    _player.removeListener(_onPlayerValue);
+    _chewie?.dispose();
+    _player.dispose();
+    _applyPhoneOrientation(entering: false);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final chewie = _chewieController;
+    final chewie = _chewie;
+    final sharePad =
+        widget.extraBottomSpacingForMobileShare && context.getBreakPoint == BreakPoint.mobile
+        ? 40.0
+        : 0.0;
     return PopScope(
       canPop: !_isFullscreen,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (_isFullscreen) {
-          _removeFullscreenOverlay();
-        }
+      onPopInvokedWithResult: (didPop, _) {
+        if (_isFullscreen) _toggleFullscreen();
       },
       child: Scaffold(
-        appBar: (widget.shouldShowAppBar)
-            ? StandardMobileAppBar(title: widget.heading.isNotEmpty ? widget.heading : '')
-            : null,
-        backgroundColor: context.isBrowser ? null : context.theme.fullBlack,
-        body: Column(
-          children: [
-            Flexible(
-              child: chewie == null || _isFullscreen
-                  ? const SizedBox.expand()
-                  : Chewie(controller: chewie),
-            ),
-          ],
-        ),
+        appBar: widget.shouldShowAppBar ? StandardMobileAppBar(title: widget.heading) : null,
+        backgroundColor: context.theme.fullBlack,
+        body: chewie == null || _isFullscreen
+            ? const SizedBox.expand()
+            : Padding(
+                padding: EdgeInsets.only(bottom: sharePad),
+                child: Chewie(controller: chewie),
+              ),
       ),
     );
   }

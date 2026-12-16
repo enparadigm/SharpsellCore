@@ -6,6 +6,7 @@ import 'package:sharpsell_bi_automation/sharpsell_bi_automation.dart' as bi_auto
 import 'package:sharpsell_copilot/sharpsell_copilot.dart' as copilot;
 import 'package:sharpsell_insights/sharpsell_insights.dart' as insights;
 import 'package:sharpsell_launchpad/sharpsell_launchpad.dart' as launchpad;
+import 'package:sharpsell_lms/sharpsell_lms.dart' as lms;
 
 void registerModules() {
   ModuleRegistry.register(pitchwiz.PitchwizModule());
@@ -14,4 +15,5 @@ void registerModules() {
   ModuleRegistry.register(copilot.CopilotModule());
   ModuleRegistry.register(insights.InsightsModule());
   ModuleRegistry.register(launchpad.LaunchpadModule());
+  ModuleRegistry.register(lms.LmsModule());
 }

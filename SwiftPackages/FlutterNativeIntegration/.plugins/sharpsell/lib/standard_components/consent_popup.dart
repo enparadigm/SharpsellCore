@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
+import 'package:sharpsell/smartsell/app/common_widgets/bold_supported_text.dart';
 import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
 import 'package:sharpsell/standard_components/page_header.dart';
 import 'package:sharpsell/standard_components/primary_popup.dart';
@@ -56,9 +56,8 @@ class ConsentPopup extends StatelessWidget {
                       padding: EdgeInsets.only(
                         bottom: SmartsellSpacingConstants.spacing16,
                       ),
-                      child: Text(
+                      child: BoldSupportedText(
                         message,
-                        style: context.theme.textTheme.paragraph1Dark,
                       ),
                     ),
                   )

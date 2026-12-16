@@ -1,9 +1,10 @@
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/common_widgets/bi_configurable_image.dart';
 import 'package:sharpsell/bi_automation/form/enums/bi_form_enums.dart';
 import 'package:sharpsell/bi_automation/presentation/templates/bi_base_template.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class CoverTemplate extends BIBaseTemplate {
@@ -43,10 +44,10 @@ class CoverTemplate extends BIBaseTemplate {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            SizedBox(height: SmartsellSpacingConstants.spacing12),
+            SizedBox(height: AppSpacing.spacing12),
             ConstrainedBox(
               constraints: BoxConstraints(
-                maxHeight: SmartsellSpacingConstants.spacing48,
+                maxHeight: AppSpacing.spacing48,
               ),
               child: Align(
                 alignment: Alignment.topRight,
@@ -55,20 +56,20 @@ class CoverTemplate extends BIBaseTemplate {
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: SmartsellSpacingConstants.spacing12,
+                horizontal: AppSpacing.spacing12,
               ),
               child: _planNameWithFeature(context),
             ),
             const Spacer(),
             showCustomerName(context),
-            SizedBox(height: SmartsellSpacingConstants.spacing4),
+            SizedBox(height: AppSpacing.spacing4),
           ],
         ),
         Align(
           alignment: Alignment.bottomCenter,
           child: Container(
             color: context.theme.accentDark,
-            height: SmartsellSpacingConstants.spacing4,
+            height: AppSpacing.spacing4,
           ),
         ),
       ],
@@ -80,7 +81,7 @@ class CoverTemplate extends BIBaseTemplate {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         SizedBox(
-          height: SmartsellSpacingConstants.spacing12,
+          height: AppSpacing.spacing12,
         ),
         if (disclaimer != null && disclaimer!.isNotEmpty)
           Text(
@@ -88,7 +89,7 @@ class CoverTemplate extends BIBaseTemplate {
             textAlign: TextAlign.justify,
             style: context.theme.textTheme.paragraph3Dark.copyWith(
               color: context.theme.accentDark,
-              fontSize: SmartsellSpacingConstants.spacing8,
+              fontSize: AppSpacing.spacing8,
             ),
           ),
         Text(
@@ -113,14 +114,14 @@ class CoverTemplate extends BIBaseTemplate {
             style: context.theme.textTheme.paragraph3Dark
                 .copyWith(fontSize: 22, fontWeight: FontWeight.bold),
           ),
-        SizedBox(height: SmartsellSpacingConstants.spacing12),
+        SizedBox(height: AppSpacing.spacing12),
         ConstrainedBox(
             constraints:
-                BoxConstraints(maxHeight: SmartsellSpacingConstants.spacing12),
+                BoxConstraints(maxHeight: AppSpacing.spacing12),
             child: BIConfigurableImage(imageUrl: aboutPlanFooterImageUrl)),
         if (giftLogoUrl != null && giftLogoUrl!.isNotEmpty) ...[
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           Text(
             introducingText,
@@ -128,12 +129,12 @@ class CoverTemplate extends BIBaseTemplate {
                 .withColor(context.theme.accentDark),
           ),
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           ConstrainedBox(
             constraints: BoxConstraints(maxHeight: 64),
             child: BIConfigurableImage(
-                height: SmartsellSpacingConstants.spacing32 * 2,
+                height: AppSpacing.spacing32 * 2,
                 imageUrl: giftLogoUrl),
           )
         ]
@@ -151,7 +152,7 @@ class CoverTemplate extends BIBaseTemplate {
           ],
         ),
       ),
-      padding: EdgeInsets.all(SmartsellSpacingConstants.spacing16),
+      padding: EdgeInsets.all(AppSpacing.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
@@ -164,7 +165,7 @@ class CoverTemplate extends BIBaseTemplate {
             ),
           if (insuredHeading != null)
             Padding(
-              padding: EdgeInsets.only(top: SmartsellSpacingConstants.spacing4),
+              padding: EdgeInsets.only(top: AppSpacing.spacing4),
               child: Text(
                 insuredHeading!,
                 style: context.theme.textTheme.paragraph3Light

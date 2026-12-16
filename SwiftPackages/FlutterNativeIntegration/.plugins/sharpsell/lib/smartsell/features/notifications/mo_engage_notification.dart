@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:moengage_flutter/moengage_flutter.dart';
+import 'package:sharpsell/router/app_router.dart';
 import 'package:sharpsell/sharpsell.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/action_intent.dart';
+import 'package:sharpsell/smartsell/app/common_tasks/deeplink_redirection.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/native_channel.dart';
 import 'package:sharpsell/smartsell/app/sharpsell_preference.dart';
@@ -38,19 +40,20 @@ class SharpsellMoEngageNotification {
           moEngagePlugin?.setPushClickCallbackHandler(
             _moEngageCustomClickListener,
           );
+          moEngagePlugin?.setInAppClickHandler(_onInAppClicked);
           moEngagePlugin?.initialise();
           if (UniversalPlatform.isIOS) {
             moEngagePlugin?.registerForPushNotification();
           }
-          await NativeChannel.moEngageAttachNativeActivity();
-          moEngagePlugin?.showInApp();
-          moEngagePlugin?.showNudge();
           moEngagePlugin?.identifyUser(loggedInUserData.id);
           moEngagePlugin?.setUserName(loggedInUserData.phone ?? "");
           moEngagePlugin?.setFirstName(loggedInUserData.firstName ?? "");
           moEngagePlugin?.setLastName(loggedInUserData.lastName ?? "");
           moEngagePlugin?.setEmail(loggedInUserData.email ?? "");
           moEngagePlugin?.setPhoneNumber(loggedInUserData.phone ?? "");
+          await NativeChannel.moEngageAttachNativeActivity();
+          moEngagePlugin?.showInApp();
+          moEngagePlugin?.showNudge();
         } else {
           Log.e("Sharpsell - MoEngage init is not done");
         }
@@ -93,6 +96,17 @@ class SharpsellMoEngageNotification {
       }
     }
     return false;
+  }
+
+  void _onInAppClicked(ClickData data) {
+    final action = data.action;
+    if (action is! NavigationAction || action.navigationUrl.isEmpty) return;
+    final context = globalNavigationKey.currentContext;
+    if (context == null) {
+      Log.e('Sharpsell - MoEngage in-app click: navigator not ready');
+      return;
+    }
+    DeepLinking().deepLinkRedirection(action.navigationUrl, context);
   }
 
   Future<void> _moEngageCustomClickListener(PushCampaignData message) async {

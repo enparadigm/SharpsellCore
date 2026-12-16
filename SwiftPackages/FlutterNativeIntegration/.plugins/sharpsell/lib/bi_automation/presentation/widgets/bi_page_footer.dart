@@ -1,6 +1,6 @@
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
 
 import '../../common_widgets/bi_configurable_image.dart';
 
@@ -22,7 +22,7 @@ class BIPageFooter extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           child: Container(
             color: context.theme.accentDark,
-            height: SmartsellSpacingConstants.spacing4,
+            height: AppSpacing.spacing4,
           ),
         ),
         if (footerImageUrl != null && footerImageUrl!.isNotEmpty)

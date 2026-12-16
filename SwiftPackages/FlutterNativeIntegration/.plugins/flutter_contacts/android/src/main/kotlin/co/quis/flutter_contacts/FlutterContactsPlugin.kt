@@ -4,6 +4,7 @@ import android.content.Context
 import co.quis.flutter_contacts.accounts.AccountsHandler
 import co.quis.flutter_contacts.blockednumbers.BlockedNumbersHandler
 import co.quis.flutter_contacts.common.Handler
+import co.quis.flutter_contacts.common.ScreenGuard
 import co.quis.flutter_contacts.crud.CrudHandler
 import co.quis.flutter_contacts.groups.GroupsHandler
 import co.quis.flutter_contacts.listeners.ListenerPlugin
@@ -31,6 +32,10 @@ class FlutterContactsPlugin :
     private lateinit var context: Context
     private val executor = Executors.newCachedThreadPool()
 
+    // Contact and group writes run one at a time: two updates of one contact interleaving their
+    // read, diff and write duplicate or lose rows.
+    private val writeExecutor = Executors.newSingleThreadExecutor()
+
     private lateinit var crudHandler: CrudHandler
     private lateinit var accountsHandler: AccountsHandler
     private lateinit var groupsHandler: GroupsHandler
@@ -47,12 +52,13 @@ class FlutterContactsPlugin :
         channel = MethodChannel(binding.binaryMessenger, "flutter_contacts")
         context = binding.applicationContext
 
-        crudHandler = CrudHandler(context, executor)
+        crudHandler = CrudHandler(context, executor, writeExecutor)
         accountsHandler = AccountsHandler(context, executor)
-        groupsHandler = GroupsHandler(context, executor)
+        groupsHandler = GroupsHandler(context, executor, writeExecutor)
         permissionsHandler = PermissionsHandler(context, executor, null)
-        nativeHandler = NativeHandler(context, executor, null)
-        ringtoneHandler = RingtoneHandler(context, executor)
+        val screenGuard = ScreenGuard()
+        nativeHandler = NativeHandler(context, executor, null, screenGuard)
+        ringtoneHandler = RingtoneHandler(context, executor, screenGuard)
         profileHandler = ProfileHandler(context, executor)
         blockedNumbersHandler = BlockedNumbersHandler(context, executor)
         simHandler = SimHandler(context, executor)
@@ -79,7 +85,9 @@ class FlutterContactsPlugin :
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
         listenerPlugin.onDetachedFromEngine(binding)
+        ringtoneHandler.stopPlayback()
         executor.shutdown()
+        writeExecutor.shutdown()
     }
 
     override fun onMethodCall(

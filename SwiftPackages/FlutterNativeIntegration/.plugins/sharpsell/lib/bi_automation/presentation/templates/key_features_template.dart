@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/common_widgets/bi_configurable_image.dart';
@@ -8,7 +9,7 @@ import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_footer.dart
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_rich_text.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class KeyFeaturesTemplate extends BIBaseTemplate {
@@ -72,15 +73,15 @@ class KeyFeaturesTemplate extends BIBaseTemplate {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: SmartsellSpacingConstants.spacing48 * 2,
+              height: AppSpacing.spacing48 * 2,
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                  horizontal: SmartsellSpacingConstants.spacing12),
+                  horizontal: AppSpacing.spacing12),
               child: keyFeaturesView(context),
             ),
             SizedBox(
-              height: SmartsellSpacingConstants.spacing24,
+              height: AppSpacing.spacing24,
             ),
             if ((keyFeaturesTiles?.length ?? 0) <= 4) _footerImage(),
           ],
@@ -119,7 +120,7 @@ class KeyFeaturesTemplate extends BIBaseTemplate {
               child: BIConfigurableImage(
                   imageUrl: tileInfo?["iconUrl"] as String?)),
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           BIRichText(
               richText: tileInfo?["richText"] as Map<String, dynamic>,
@@ -139,7 +140,7 @@ class KeyFeaturesTemplate extends BIBaseTemplate {
       if (currIdx + 2 < keyFeatLen) {
         widgets.add(
           SizedBox(
-            height: SmartsellSpacingConstants.spacing32,
+            height: AppSpacing.spacing32,
           ),
         );
       }
@@ -159,7 +160,7 @@ class KeyFeaturesTemplate extends BIBaseTemplate {
         keyFeatureTileWidget(keyFeaturesTiles?[firstIndex], context),
         if (secondIndex != null) ...[
           SizedBox(
-            width: SmartsellSpacingConstants.spacing16,
+            width: AppSpacing.spacing16,
           ),
           keyFeatureTileWidget(keyFeaturesTiles?[secondIndex], context),
         ],

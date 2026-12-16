@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/common_widgets/bi_configurable_image.dart';
@@ -7,7 +8,7 @@ import 'package:sharpsell/bi_automation/presentation/templates/bi_base_template.
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_rich_text.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 import '../widgets/bi_page_footer.dart';
@@ -105,11 +106,11 @@ class SignatureTemplate extends BIBaseTemplate {
               style: context.theme.textTheme.heading3Dark.copyWith(
                 color: context.theme.accentDark,
                 fontWeight: FontWeight.w700,
-                fontSize: SmartsellSpacingConstants.spacing16,
+                fontSize: AppSpacing.spacing16,
               ),
             ),
             SizedBox(
-              height: SmartsellSpacingConstants.spacing8,
+              height: AppSpacing.spacing8,
             ),
             getDisclaimers(context),
           ],
@@ -122,10 +123,10 @@ class SignatureTemplate extends BIBaseTemplate {
   Widget getAdvisorDetails(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        SmartsellSpacingConstants.spacing12,
-        SmartsellSpacingConstants.spacing12,
-        SmartsellSpacingConstants.spacing12,
-        SmartsellSpacingConstants.spacing16,
+        AppSpacing.spacing12,
+        AppSpacing.spacing12,
+        AppSpacing.spacing12,
+        AppSpacing.spacing16,
       ),
       child: Container(
         decoration: BoxDecoration(
@@ -133,11 +134,11 @@ class SignatureTemplate extends BIBaseTemplate {
           border: Border(
             bottom: BorderSide(
               color: context.theme.accentDark,
-              width: SmartsellSpacingConstants.spacing2,
+              width: AppSpacing.spacing2,
             ),
           ),
           borderRadius: BorderRadius.all(
-            Radius.circular(SmartsellSpacingConstants.spacing12),
+            Radius.circular(AppSpacing.spacing12),
           ),
         ),
         child: Column(
@@ -147,16 +148,16 @@ class SignatureTemplate extends BIBaseTemplate {
               children: [
                 Padding(
                   padding:
-                      EdgeInsets.only(top: SmartsellSpacingConstants.spacing16),
+                      EdgeInsets.only(top: AppSpacing.spacing16),
                   child: Text(
                     advisorName!,
                     style: context.theme.textTheme.heading1Dark.copyWith(
                       color: context.theme.accentDark,
-                      fontSize: SmartsellSpacingConstants.spacing16,
+                      fontSize: AppSpacing.spacing16,
                     ),
                   ),
                 ),
-                SizedBox(height: SmartsellSpacingConstants.spacing4),
+                SizedBox(height: AppSpacing.spacing4),
                 Text(
                   advisorDesignation!,
                   style: context.theme.textTheme.paragraph2Dark.copyWith(
@@ -167,9 +168,9 @@ class SignatureTemplate extends BIBaseTemplate {
                 Padding(
                   padding: EdgeInsets.fromLTRB(
                     0,
-                    SmartsellSpacingConstants.spacing8,
+                    AppSpacing.spacing8,
                     0,
-                    SmartsellSpacingConstants.spacing16,
+                    AppSpacing.spacing16,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -179,10 +180,10 @@ class SignatureTemplate extends BIBaseTemplate {
                           children: [
                             BIConfigurableImage(
                               imageUrl: advisorEmailImage,
-                              height: SmartsellSpacingConstants.spacing16,
-                              width: SmartsellSpacingConstants.spacing16,
+                              height: AppSpacing.spacing16,
+                              width: AppSpacing.spacing16,
                             ),
-                            SizedBox(width: SmartsellSpacingConstants.spacing8),
+                            SizedBox(width: AppSpacing.spacing8),
                             Text(
                               advisorEmail!,
                               style: context.theme.textTheme.paragraph1Dark
@@ -193,17 +194,17 @@ class SignatureTemplate extends BIBaseTemplate {
                             ),
                           ],
                         ),
-                      SizedBox(width: SmartsellSpacingConstants.spacing8),
+                      SizedBox(width: AppSpacing.spacing8),
                       if (advisorMobileNumber != null &&
                           advisorMobileNumber!.isNotEmpty)
                         Row(
                           children: [
                             BIConfigurableImage(
                               imageUrl: advisorMobileNumberImage,
-                              height: SmartsellSpacingConstants.spacing16,
-                              width: SmartsellSpacingConstants.spacing16,
+                              height: AppSpacing.spacing16,
+                              width: AppSpacing.spacing16,
                             ),
-                            SizedBox(width: SmartsellSpacingConstants.spacing8),
+                            SizedBox(width: AppSpacing.spacing8),
                             Text(
                               advisorMobileNumber!,
                               style: context.theme.textTheme.paragraph1Dark
@@ -228,7 +229,7 @@ class SignatureTemplate extends BIBaseTemplate {
   Widget getDisclaimers(BuildContext context) {
     return Padding(
       padding:
-          EdgeInsets.symmetric(horizontal: SmartsellSpacingConstants.spacing12),
+          EdgeInsets.symmetric(horizontal: AppSpacing.spacing12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

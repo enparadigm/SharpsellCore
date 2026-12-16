@@ -7,7 +7,6 @@ import 'package:sharpsell/smartsell/app/common_tasks/file_store/file_store.dart'
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
 import 'package:sharpsell/smartsell/app/config/config.dart';
 import 'package:sharpsell/smartsell/app/sharpsell_preference.dart';
-import 'package:sharpsell/smartsell/features/sync/services/shared_sync_service.dart';
 import 'package:sharpsell/smartsell/models/network/login_response_new.dart';
 import 'package:sharpsell/util/sentry_monitring.dart';
 
@@ -26,7 +25,6 @@ class LearningSyncService {
 
   LearningSyncService({
     SharpsellPreference? preferences,
-    SharedSyncService? sharedSyncService, // Reserved for future use
   })  : _preferences = preferences ?? SharpsellPreference();
 
   /// Performs learning sync (Launchpad sync)

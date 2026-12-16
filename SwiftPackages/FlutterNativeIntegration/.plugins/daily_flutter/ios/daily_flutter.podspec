@@ -1,7 +1,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'daily_flutter'
-  s.version          = '0.41.0'
+  s.version          = '0.42.0'
   s.summary          = 'The Daily Client SDK for Flutter'
   s.description      = <<-DESC
 The Daily Client SDK allows you to build video and audio calling into your Flutter applications
@@ -26,7 +26,7 @@ DESC
     if [ ! -d Frameworks/Daily.xcframework ]; then
       mkdir -p Frameworks
       curl -fsSL -o Frameworks/Daily.xcframework.zip \
-        https://sdk-downloads.daily.co/daily-client-ios-0.41.0.zip
+        https://sdk-downloads.daily.co/daily-client-ios-0.42.0.zip
       (cd Frameworks && unzip -q Daily.xcframework.zip && rm Daily.xcframework.zip)
     fi
   CMD

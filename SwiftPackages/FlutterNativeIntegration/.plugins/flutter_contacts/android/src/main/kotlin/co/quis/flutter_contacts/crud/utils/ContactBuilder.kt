@@ -11,6 +11,7 @@ import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Data
 import android.provider.ContactsContract.RawContacts
 import co.quis.flutter_contacts.accounts.models.Account
+import co.quis.flutter_contacts.common.BatchHelper
 import co.quis.flutter_contacts.crud.models.contact.Contact
 import co.quis.flutter_contacts.crud.models.labels.AddressLabel
 import co.quis.flutter_contacts.crud.models.labels.EmailLabel
@@ -31,6 +32,27 @@ import co.quis.flutter_contacts.crud.models.properties.SocialMedia
 import co.quis.flutter_contacts.crud.models.properties.Website
 
 object ContactBuilder {
+    /**
+     * [buildCreateOperations] with yield points only for a contact larger than a batch, which is
+     * applied on its own. A yield point reached while anything else waits for the contacts
+     * database commits and sleeps 4 seconds, and a batch within the limit doesn't need one.
+     */
+    fun buildCreateOperationsForBatch(
+        contact: Contact,
+        account: Account?,
+        rawContactIndex: Int = 0,
+    ): List<ContentProviderOperation> {
+        val ops = buildCreateOperations(contact, account, rawContactIndex, rawContactIndex)
+        if (ops.size <= BatchHelper.MAX_OPERATIONS_PER_BATCH) return ops
+        return buildCreateOperations(
+            contact,
+            account,
+            rawContactIndex,
+            rawContactIndex,
+            BatchHelper::shouldYieldAtOperationIndex,
+        )
+    }
+
     fun buildCreateOperations(
         contact: Contact,
         account: Account?,
@@ -197,11 +219,10 @@ object ContactBuilder {
             oldValue: String?,
             column: String,
         ) {
+            // A value that was fetched and is now null is cleared.
             if (property in properties && newValue != oldValue) {
-                newValue?.let {
-                    updateOp.withValue(column, it)
-                    needsUpdate = true
-                }
+                updateOp.withValue(column, newValue)
+                needsUpdate = true
             }
         }
 
@@ -456,12 +477,7 @@ object ContactBuilder {
         event: Event,
         dataList: ArrayList<ContentValues>,
     ) {
-        val dateString =
-            if (event.year != null) {
-                String.format("%04d-%02d-%02d", event.year, event.month, event.day)
-            } else {
-                String.format("--%02d-%02d", event.month, event.day)
-            }
+        val dateString = Event.formatDate(event.year, event.month, event.day)
         val (eventType, customLabel) =
             EventLabel.toAndroidLabel(event.label.label, event.label.customLabel)
         dataList.add(

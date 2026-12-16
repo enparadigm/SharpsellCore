@@ -1,3 +1,50 @@
+## 2.6.4
+
+- More reliable Android: native editor results, profile, ringtones, photos,
+  permissions and large accounts on Android 11 and older.
+- Contacts linked across accounts now work everywhere on iOS/macOS, including
+  groups.
+- `groups.create()` on iOS/macOS always returns the new group.
+- More accurate detailed listener on Android.
+- **Behavior change:** `blockedNumbers.isAvailable()` (Android) and the iOS
+  detailed listener without access now report what's really available.
+
+## 2.6.3
+
+- More reliable native screens: Android no longer crashes when one can't open,
+  and iOS answers when a sheet is swiped down or opened over another.
+- Faster `createAll()` on Android while contacts are syncing.
+- Fix `getAll(limit: 0)` on iOS/macOS.
+- **Behavior change:** native screens throw when they can't open or one is
+  already open.
+
+## 2.6.2
+
+- Fix parallel writes on one contact: Android duplicated or lost rows, iOS/macOS
+  failed with `CNErrorDomain error 2`. Contact and group writes now run one at a
+  time (reads stay concurrent), so many single `create()` calls no longer
+  overlap; use `createAll()` for bulk.
+- Fix `update()` after a thumbnail-only fetch replacing the full-size photo with
+  the thumbnail, and an unchanged photo being saved (re-encoded) again on
+  Android.
+- Fix `update()` on iOS/macOS corrupting social profiles and instant-message
+  addresses, and giving every phone, email, address, website, relation and date
+  a new identifier.
+- Fix Android `create()` / `createAll()` losing fields of a large contact.
+- Fix Android `update()` not clearing address fields, dropping an item copied
+  from another contact, and leaving hidden duplicate phones and emails that came
+  back after being removed or edited. Removing one now removes its copies in
+  linked accounts too.
+- Fix Android dates written with non-ASCII digits on some locales, and photo
+  batches exceeding the provider's operation limit.
+- **Behavior change:** Android `delete()` and `groups.update()` throw for a
+  non-numeric id; a blank id addressed the whole table.
+
+## 2.6.1
+
+- Fix `showCreator()` on iOS/macOS showing birthdays and other dates with an
+  empty date field — thanks @ThomasEcalle (#266).
+
 ## 2.6.0
 
 - Fix Android's contacts provider crashing (and photos being lost) when many

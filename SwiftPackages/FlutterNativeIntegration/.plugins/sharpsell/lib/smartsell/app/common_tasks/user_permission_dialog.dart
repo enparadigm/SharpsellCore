@@ -336,7 +336,8 @@ class UserPermissionDialog {
     }
 
     final PermissionStatus status = await Permission.contacts.status;
-    if (status.isGranted) {
+    // iOS CNContactPicker / limited access still open the system picker.
+    if (status.isGranted || status.isLimited) {
       onPermissionAllowed();
     } else if (status.isDenied && !_pref.isContactDisclosureShown) {
       _showPermissionDialog(
@@ -345,7 +346,7 @@ class UserPermissionDialog {
         onClickAllowPermission: () async {
           _pref.setContactDisclosureShown(true);
           final PermissionStatus pStatus = await Permission.contacts.request();
-          if (pStatus.isGranted) {
+          if (pStatus.isGranted || pStatus.isLimited || UniversalPlatform.isIOS) {
             onPermissionAllowed();
           }
         },
@@ -354,12 +355,8 @@ class UserPermissionDialog {
         },
       );
     } else if (status.isDenied && Config.isSdk && UniversalPlatform.isIOS) {
-      final PermissionStatus pStatus = await Permission.contacts.request();
-      if (pStatus.isGranted) {
-        onPermissionAllowed();
-      } else {
-        Log.e("Sharpsell - Permission denied for contacts");
-      }
+      await Permission.contacts.request();
+      onPermissionAllowed();
     } else {
       showOpenSettingsDialog(
         context: context,

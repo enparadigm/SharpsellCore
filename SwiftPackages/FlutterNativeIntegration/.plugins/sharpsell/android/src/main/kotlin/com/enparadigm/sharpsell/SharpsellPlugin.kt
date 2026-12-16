@@ -13,9 +13,6 @@ import io.flutter.embedding.engine.dart.DartExecutor
 import android.os.Bundle
 import com.moengage.pushbase.push.PushMessageListener
 
-import com.moengage.inapp.listeners.OnClickActionListener
-import com.moengage.inapp.model.*
-import com.moengage.inapp.model.actions.*
 import com.moengage.inapp.MoEInAppHelper
 
 import android.util.Log
@@ -84,7 +81,6 @@ class SharpsellPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     private val tag = "SharpsellPlugin"
     val LOG_TAG = "SHARPSELL_MOENGAGE"
 
-
     override fun onAttachedToEngine(@NonNull flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(flutterPluginBinding.binaryMessenger, "sharpsell")
         this.context = flutterPluginBinding.applicationContext
@@ -97,63 +93,13 @@ class SharpsellPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
             result.success("Android ${android.os.Build.VERSION.RELEASE}")
         } else if (call.method == "initializeMoengage") {
             val moengageAppId: String? = call.argument<String>("moEngageAppId")
-            if (moengageAppId != null) {
-
-                var id = 0
-                id = (context as Application).getResources()
-                    .getIdentifier(
-                        "sharpsell_client_icon",
-                        "drawable",
-                        (context as Application).getPackageName()
-                    );
-                if (id == 0) {
-                    id = R.drawable.sharpsell_notification_icon;
-                }
-
-                val moEngage: MoEngage.Builder =
-                    MoEngage.Builder(context as Application, moengageAppId, DataCenter.DATA_CENTER_1)
-                        .configureLogs(LogConfig(LogLevel.VERBOSE, false))
-                        .configureFcm(FcmConfig(true))
-                        .configureNotificationMetaData(
-                            NotificationConfig(
-                                // notificationManager.notify(1, b.build());
-                                id,
-                                0,
-                            )
-                        )
-                //    .configurePushKit(PushKitConfig(true))
-
-                MoEInitializer.initialiseDefaultInstance(
-                    context as Application,
-                    moEngage,
-                    SdkState.ENABLED
-                )
-
-//                MoEPushHelper.getInstance().registerMessageListener(object : PluginPushCallback() {
-//                    override fun onNotificationClick(activity: Activity, payload: Bundle) {
-//                        super.onNotificationClick(activity, payload)
-//                        android.util.Log.e("MOENGAGE2", "onNotificationClick: ")
-//                    }
-//                })
-//                MoEPushHelper.getInstance().registerMessageListener(object : PushMessageListener() {
-//
-//                    override fun onNotificationClick(activity: Activity, payload: Bundle) {
-//                        super.onNotificationClick(activity, payload) // TODO disable if want to handle redirection
-//                        Log.e("MOENGAGE2 ", "Native -> onNotificationClick => "+ bundleToMap(payload))
-////                        notifyNotificationHandler(bundleToMap(payload))
-//                    }
-//
-//                    override fun handleCustomAction(context: Context, payload: String) {
-//                        super.handleCustomAction(context, payload)
-//                        Log.e("MOENGAGE2", "Native -> handleCustomAction "+ payload.toString())
-//                    }
-//                })
+            val app = context?.applicationContext as? Application
+            if (moengageAppId != null && app != null) {
+                initialize(app, moengageAppId)
             }
             result.success("successfully initialised")
         } else if (call.method == "moEngageAttachNativeActivity") {
-            // InAppHandlerImpl.onStart is no longer callable. showInApp is the public
-            // way to bind the current activity for in-app campaigns.
-            val host = activity ?: context
+            val host = activity
             if (host != null) {
                 MoEInAppHelper.getInstance().showInApp(host)
                 result.success(true)
@@ -161,20 +107,6 @@ class SharpsellPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 result.success(false)
             }
         } else if (call.method == "inapp_click") {
-            MoEInAppHelper.getInstance().setClickActionListener(object : OnClickActionListener {
-
-                override fun onClick(clickData: ClickData): Boolean {
-                    Log.d(LOG_TAG, "INAPP ONCLICK WORKED")
-                    var action = clickData.action;
-                    if (action is NavigationAction) {
-                        Log.d(LOG_TAG, action.navigationUrl);
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(action.navigationUrl))
-                        activity?.startActivity(intent)
-                    }
-                    // return true if the application is handling else false
-                    return true
-                }
-            })
             result.success("in app click successfully initialised")
         } else if (call.method == "clear_notification") {
             if (context != null) {
@@ -747,6 +679,48 @@ class SharpsellPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 Log.e(tag, "Fallback to app settings also failed: ${fallbackException.message}")
                 result.error("STORAGE_ERROR", "Failed to open storage settings: ${e.message}", null)
             }
+        }
+    }
+
+    companion object {
+        private const val PREFS_NAME = "sharpsell_moengage"
+        private const val PREFS_KEY = "sharpsell_moengage_app_id"
+
+        @Volatile
+        private var isInitialized = false
+
+        @JvmStatic
+        fun initFromCache(app: Application) {
+            val appId = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(PREFS_KEY, null)
+            if (!appId.isNullOrEmpty()) {
+                initialize(app, appId)
+            }
+        }
+
+        @JvmStatic
+        fun initialize(app: Application, appId: String) {
+            app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(PREFS_KEY, appId)
+                .apply()
+            if (isInitialized) {
+                return
+            }
+            isInitialized = true
+            var id = app.resources.getIdentifier(
+                "sharpsell_client_icon",
+                "drawable",
+                app.packageName
+            )
+            if (id == 0) {
+                id = R.drawable.sharpsell_notification_icon
+            }
+            val moEngage = MoEngage.Builder(app, appId, DataCenter.DATA_CENTER_1)
+                .configureLogs(LogConfig(LogLevel.VERBOSE, false))
+                .configureFcm(FcmConfig(true))
+                .configureNotificationMetaData(NotificationConfig(id, 0))
+            MoEInitializer.initialiseDefaultInstance(app, moEngage, SdkState.ENABLED)
         }
     }
 }

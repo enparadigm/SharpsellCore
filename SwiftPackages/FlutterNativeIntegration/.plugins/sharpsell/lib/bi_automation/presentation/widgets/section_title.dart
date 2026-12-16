@@ -1,6 +1,6 @@
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:sharpsell/smartsell/app/extensions/context_extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
 
 class SectionTitle extends StatelessWidget {
   final String title;
@@ -17,7 +17,7 @@ class SectionTitle extends StatelessWidget {
     return Center(
       child: Container(
         width: double.infinity,
-        padding: EdgeInsets.all(SmartsellSpacingConstants.spacing12),
+        padding: EdgeInsets.all(AppSpacing.spacing12),
         decoration: BoxDecoration(
           color: context.theme.primaryLight,
         ),
@@ -28,7 +28,7 @@ class SectionTitle extends StatelessWidget {
               // theme.textTheme.headlineMedium?.copyWith(color: AppColors.fontColorLight, fontSize: 16, fontWeight: FontWeight.w700),
             ),
             if (subTitle != null && subTitle!.isNotEmpty) ...[
-              SizedBox(height: SmartsellSpacingConstants.spacing4),
+              SizedBox(height: AppSpacing.spacing4),
               Text(
                 subTitle!,
                 textAlign: TextAlign.center,

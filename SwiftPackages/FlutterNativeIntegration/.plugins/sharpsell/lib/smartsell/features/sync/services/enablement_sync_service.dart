@@ -6,7 +6,6 @@ import 'package:sharpsell/smartsell/app/common_tasks/file_store/file_store.dart'
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
 import 'package:sharpsell/smartsell/app/sharpsell_preference.dart';
 import 'package:sharpsell/smartsell/database/smartsell_database.dart';
-import 'package:sharpsell/smartsell/features/sync/services/shared_sync_service.dart';
 import 'package:sharpsell/smartsell/models/db/content/content_models.dart';
 import 'package:sharpsell/smartsell/models/network/network_models.dart';
 import 'package:sharpsell/smartsell/models/ui/ui_models.dart';
@@ -34,7 +33,6 @@ class EnablementSyncService {
     required SmartsellDatabase db,
     SharpsellPreference? preferences,
     RestClient? api,
-    SharedSyncService? sharedSyncService, // Reserved for future use
   })  : _db = db,
         _preferences = preferences ?? SharpsellPreference(),
         _api = api ?? SharpsellApiService().restClient;

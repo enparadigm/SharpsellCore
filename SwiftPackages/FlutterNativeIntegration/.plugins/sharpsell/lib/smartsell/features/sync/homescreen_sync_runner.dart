@@ -17,7 +17,6 @@ import 'package:sharpsell/smartsell/app/sharpsell_preference.dart';
 import 'package:sharpsell/smartsell/features/home/home_page/home_view_model.dart';
 import 'package:sharpsell/smartsell/features/notifications/mo_engage_notification.dart';
 import 'package:sharpsell/smartsell/features/notifications/upload_fcm_token.dart';
-import 'package:sharpsell/smartsell/features/sync/services/shared_sync_service.dart';
 import 'package:sharpsell/smartsell/features/sync/sync_oltp_analytics.dart';
 import 'package:sharpsell/smartsell/features/sync/sync_view_model.dart';
 import 'package:sharpsell/smartsell/models/network/company_response.dart';
@@ -165,14 +164,12 @@ class HomescreenSyncRunner {
   /// Calls config → company → banners → highlights → home layout refresh.
   /// Returns structured status so blocked flows are not treated as errors.
   Future<_PipelineResult> _pipeline() async {
-    final sharedSync = SharedSyncService();
     String? configErr;
     String? companyErr;
     bool blockedByPolicy = false;
 
-    await sharedSync.callConfigApi(
+    await SyncViewModel.callConfigApi(
       context: context,
-      onSuccess: () {},
       onFailure: (error, stackTrace) {
         Log.e('Home init: config bootstrap failed', error, stackTrace);
         configErr = error.toString();
@@ -218,9 +215,10 @@ class HomescreenSyncRunner {
     if (!context.mounted) return const _PipelineResult.ok();
 
     try {
-      await syncViewModel.doBannerCall();
-      if (!context.mounted) return const _PipelineResult.ok();
-      await syncViewModel.doHighlightCall();
+      await Future.wait([
+        syncViewModel.doBannerCall(),
+        syncViewModel.doHighlightCall(),
+      ]);
       if (!context.mounted) return const _PipelineResult.ok();
       await homeViewModel.syncEnd();
     } catch (e, st) {

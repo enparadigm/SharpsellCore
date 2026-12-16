@@ -56,7 +56,9 @@ Launchpad passes `disableVideoSeeking: model.shouldDisableYoutubeSeekbar(index)`
 | Keyboard M (web)          | Yes               | Yes                   |
 | Keyboard arrow seek (web) | Yes               | No                    |
 
-**Overlay rule:** seek-lock overlay uses `Positioned(bottom: 48)` or `88` (share FAB) — must match bottom bar height so play + fullscreen stay tappable. Only **one** center `PlayToggle` when seek locked (not the default Flick layer + overlay). Close button stacks **above** the seek-lock overlay.
+**Seek-lock:** Chewie `draggableProgressBar: false` and `allowDoubleTapSeek: false`. Play, pause, replay, and fullscreen stay on Chewie’s controls. No extra seek-lock overlay.
+
+**Double-tap seek:** `S3VideoPlayer` always uses `MaterialControls` so skip works on web and iOS (Chewie’s Cupertino / desktop controls do not skip on double-tap).
 
 ### Web YouTube (`WebYoutubeVideoPlayer`)
 
@@ -82,7 +84,7 @@ Launchpad passes `disableVideoSeeking: model.shouldDisableYoutubeSeekbar(index)`
 
 ## Key implementation notes
 
-- **S3 POC:** `S3VideoPlayer` uses Chewie + `s3_chewie_player_controls.dart` (overlay fullscreen, not Chewie’s route). Flick `S3PlayerControls` is unchanged for Insights Details.
+- **S3:** `S3VideoPlayer` uses Chewie + `customControls: MaterialControls()` (overlay fullscreen, not Chewie’s route).
 - **Native YouTube POC:** `YoutubeVideoPlayer` uses `youtube_player_iframe` + `YoutubePlayerScaffold`. `WebYoutubeVideoPlayer` / Launchpad routing unchanged.
 - **Web YouTube seek-lock:** `Stack` with video-area overlay (`bottom: 48`) + custom bottom bar (play/pause, mute, fullscreen). Iframe `showControls: false` and `enableKeyboard: false` when seek locked.
 - **Do not** enable YouTube iframe `showFullscreenButton` when seek locked; use custom fullscreen via `toggleFullScreen` + `YoutubePlayerScaffold` (mobile).

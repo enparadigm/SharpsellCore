@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart' as native_picker;
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
 import 'package:sharpsell/smartsell/app/extensions/js_mobile.dart'
     if (dart.library.js) 'package:universal_html/js.dart' as js;
@@ -222,28 +221,15 @@ class ContactService {
       }
     } else {
       try {
-        final result = await native_picker.FlutterNativeContactPicker().selectContact();
-
-        // If result is null, user cancelled or made invalid selection
-        if (result == null) {
-          Log.i("Sharpsell - user cancelled or invalid selection");
-          return null;
-        }
-
-        // Check if result has no phone numbers
-        if (result.phoneNumbers == null || result.phoneNumbers!.isEmpty) {
-          Log.i("Sharpsell - Selected contact has no phone numbers");
-          return Contact(
-            displayName: result.fullName ?? '',
-          );
-        }
-
-        return Contact(
-          displayName: result.fullName ?? '',
-          phones: result.phoneNumbers
-                  ?.map((String number) => Phone(number: number))
-                  .toList() ??
-              [],
+        final Contact? picked = await FlutterContacts.native.showPicker(
+          properties: {ContactProperty.name, ContactProperty.phone},
+        );
+        return _contactFromPickerResult(
+          fullName: picked?.displayName,
+          phoneNumbers: picked?.phones
+              .map((Phone phone) => phone.number)
+              .where((String number) => number.isNotEmpty)
+              .toList(),
         );
       } on PlatformException catch (e) {
         // Handle "Reply already submitted" error from contacts_service_plus plugin
@@ -262,6 +248,24 @@ class ContactService {
         return null;
       }
     }
+  }
+
+  static Contact? _contactFromPickerResult({
+    String? fullName,
+    List<String>? phoneNumbers,
+  }) {
+    if (fullName == null && (phoneNumbers == null || phoneNumbers.isEmpty)) {
+      Log.i("Sharpsell - user cancelled or invalid selection");
+      return null;
+    }
+    if (phoneNumbers == null || phoneNumbers.isEmpty) {
+      Log.i("Sharpsell - Selected contact has no phone numbers");
+      return Contact(displayName: fullName ?? '');
+    }
+    return Contact(
+      displayName: fullName ?? '',
+      phones: phoneNumbers.map((number) => Phone(number: number)).toList(),
+    );
   }
 
   /// Helper method to properly await async JavaScript functions

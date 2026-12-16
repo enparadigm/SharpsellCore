@@ -22,17 +22,17 @@ import 'package:sharpsell/smartsell/app/extensions/context_extensions.dart';
 import 'package:sharpsell/smartsell/app/navigation/sync_navigation_cooldown.dart';
 import 'package:sharpsell/smartsell/app/sharpsell_preference.dart';
 import 'package:sharpsell/smartsell/app/styles/smartsell_app_texts.dart';
-import 'package:sharpsell/smartsell/features/sync/commands/set_prospect_data_settings_command.dart';
-import 'package:sharpsell/smartsell/features/sync/sync_oltp_analytics.dart';
 import 'package:sharpsell/smartsell/features/sharpsell_enablement/database/enablement_database/smartsell_database.dart';
 import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/db/content/content_models.dart';
+import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/ui/ui_models.dart';
+import 'package:sharpsell/smartsell/features/sync/commands/set_prospect_data_settings_command.dart';
+import 'package:sharpsell/smartsell/features/sync/sync_oltp_analytics.dart';
 import 'package:sharpsell/smartsell/models/network/app_link_response.dart';
 import 'package:sharpsell/smartsell/models/network/banners_response.dart';
 import 'package:sharpsell/smartsell/models/network/company_response.dart';
 import 'package:sharpsell/smartsell/models/network/highlights_response.dart';
 import 'package:sharpsell/smartsell/models/network/network_models.dart';
 import 'package:sharpsell/smartsell/models/network/smartsell_configs.dart';
-import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/ui/ui_models.dart';
 import 'package:sharpsell/smartsell/network/sharpsell_api_service.dart';
 import 'package:sharpsell/util/sentry_monitring.dart';
 import 'package:universal_platform/universal_platform.dart';
@@ -119,21 +119,7 @@ class SyncViewModel {
     }
 
     // Calling config api here to update the presentation config values dynamically without logout
-    await _callConfigApi(onSuccess: () {
-      Log.i("Sharpsell - Config API Succeed");
-      //Update smartsell app text
-      final SmartsellConfigs? config = context.preferences.getSmartsellConfigsData();
-      if (config != null) {
-        Provider.of<SmartsellAppTexts>(context, listen: false).setValuesFromServer(config);
-        SetProspectDataSettingsCommand().run(
-          context: context,
-          data: config.prospectDataConfiguration,
-        );
-      }
-    }, onFailure: (error, stacktrace) {
-      CircularLoader.hide();
-      Log.e("Sharpsell - config API failed", error, stacktrace);
-    },);
+    await callConfigApi(context: context);
 
     HomeScreenShell.sendLogs("Config Step 1 completed", "CONFIG");
     if (!context.mounted) return;
@@ -242,18 +228,37 @@ class SyncViewModel {
     HomeScreenShell.sendLogs("Future.wait ENDED", "DYNAMIC WORK");
   }
 
-  static Future<void> _callConfigApi({
-    required Function onSuccess,
-    required Function(dynamic error, StackTrace? stackTrace) onFailure,
+  /// Fetches configs, writes prefs, and (when [context] is set) updates app texts
+  /// and prospect settings.
+  static Future<void> callConfigApi({
+    BuildContext? context,
+    void Function()? onSuccess,
+    void Function(dynamic error, StackTrace? stackTrace)? onFailure,
   }) async {
-    // Call config API to get plugin related data's
-    await SharpsellApiService().restClient.getConfigs().then((configResponse) async {
-      // Set Config API response in shared pref
+    try {
+      final configResponse = await SharpsellApiService().restClient.getConfigs();
       SharpsellPreference().setSmartsellConfigsResponse(configResponse);
-      onSuccess();
-    }).onError((error, stacktrace) {
-      onFailure(error, stacktrace);
-    });
+
+      if (context != null && context.mounted) {
+        final SmartsellConfigs? config = context.preferences.getSmartsellConfigsData();
+        if (config != null) {
+          Provider.of<SmartsellAppTexts>(context, listen: false).setValuesFromServer(config);
+          await SetProspectDataSettingsCommand().run(
+            context: context,
+            data: config.prospectDataConfiguration,
+          );
+        }
+      }
+
+      Log.i("Sharpsell - Config API Succeed");
+      onSuccess?.call();
+    } catch (error, stacktrace) {
+      if (context != null) {
+        CircularLoader.hide();
+      }
+      Log.e("Sharpsell - config API failed", error, stacktrace);
+      onFailure?.call(error, stacktrace);
+    }
   }
 
   Future<AppDataResponse> getAppData() async {

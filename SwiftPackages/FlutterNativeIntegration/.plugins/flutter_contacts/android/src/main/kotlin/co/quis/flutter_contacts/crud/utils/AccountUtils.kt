@@ -1,6 +1,7 @@
 package co.quis.flutter_contacts.crud.utils
 
 import android.content.ContentResolver
+import android.net.Uri
 import android.os.Build
 import android.provider.ContactsContract.RawContacts
 import android.provider.ContactsContract.Settings
@@ -30,39 +31,6 @@ object AccountUtils {
             cursor.mapRows { cursor.getLongOrNull(RawContacts._ID) }.filterNotNull()
         }
             ?: emptyList()
-    }
-
-    fun getRawContactIdsForAccountAndContacts(
-        contentResolver: ContentResolver,
-        account: Account,
-        contactIds: List<String>,
-    ): List<Long> {
-        if (contactIds.isEmpty()) return emptyList()
-        val resultIds = mutableListOf<Long>()
-        BatchHelper.forEachSelectionArgsBatch(contactIds) { batch ->
-            val selectionParts =
-                mutableListOf(
-                    "${RawContacts.ACCOUNT_TYPE} = ?",
-                    "${RawContacts.ACCOUNT_NAME} = ?",
-                    "${RawContacts.CONTACT_ID} IN (${batch.joinToString(",") { "?" }})",
-                )
-            val selectionArgs = mutableListOf(account.type, account.name)
-            selectionArgs.addAll(batch)
-            val ids =
-                contentResolver.queryAndProcess(
-                    RawContacts.CONTENT_URI,
-                    projection = arrayOf(RawContacts._ID),
-                    selection = selectionParts.joinToString(" AND "),
-                    selectionArgs = selectionArgs.toTypedArray(),
-                ) { cursor ->
-                    cursor
-                        .mapRows { cursor.getLongOrNull(RawContacts._ID) }
-                        .filterNotNull()
-                }
-                    ?: emptyList()
-            resultIds.addAll(ids)
-        }
-        return resultIds
     }
 
     fun getContactIdsForAccount(
@@ -214,9 +182,10 @@ object AccountUtils {
     fun getAccountsForContact(
         contentResolver: ContentResolver,
         contactId: String,
+        rawContactsUri: Uri = RawContacts.CONTENT_URI,
     ): List<Map<String, String>> =
         contentResolver.queryAndProcess(
-            RawContacts.CONTENT_URI,
+            rawContactsUri,
             projection = arrayOf(RawContacts.ACCOUNT_TYPE, RawContacts.ACCOUNT_NAME),
             selection =
                 "${RawContacts.CONTACT_ID} = ? AND ${RawContacts.ACCOUNT_TYPE} IS NOT NULL AND ${RawContacts.ACCOUNT_NAME} IS NOT NULL",

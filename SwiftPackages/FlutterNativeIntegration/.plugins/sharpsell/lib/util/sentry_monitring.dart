@@ -97,16 +97,21 @@ class SentryService {
         await SentryFlutter.init((options) {
           options.dsn = dsn;
           // options.environment = (kDebugMode ? 'development' : 'production');
-          options.sampleRate = 1.0;
-          options.tracesSampleRate = 0.5; //kDebugMode ? 1.0 : 0.5;
+          // Errors stay mostly intact; repeated issues still group.
+          // 0.3 sends 30% of error events.
+          options.sampleRate = 0.3;
+          // Traces are the performance quota. 0.1 is enough for trends.
+          options.tracesSampleRate = 0.1;
           options.enableAutoSessionTracking = true;
           options.sendDefaultPii = true;
           options.debug = false;
           options.attachScreenshot = true;
           options.attachViewHierarchy = false;
-          options.maxRequestBodySize = MaxRequestBodySize.always;
-          options.replay.sessionSampleRate = 1.0;
-          options.replay.onErrorSampleRate = 1.0;
+          options.maxRequestBodySize = MaxRequestBodySize.medium;
+          // Continuous replay is the expensive product. Keep a small
+          // sample of sessions, and still record when an error happens.
+          options.replay.sessionSampleRate = 0.1;
+          options.replay.onErrorSampleRate = 0.8;
           // Configure before send callback for filtering
           options.beforeSend = (event, hint) {
             /*

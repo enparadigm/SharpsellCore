@@ -27,13 +27,20 @@ abstract class BaseHandler(
                     mainHandler.post {
                         result.error(
                             if (error is SecurityException) securityErrorCode else "flutter_contacts_error",
-                            "Failed to handle ${call.method}: ${error.message ?: error.javaClass.simpleName}",
+                            "Failed to handle ${call.method}: ${describe(error)}",
                             null,
                         )
                     }
                 }
         }
     }
+
+    private fun describe(error: Throwable): String =
+        if (generateSequence(error) { it.cause }.any { it is OutOfMemoryError }) {
+            "out of memory. Request fewer properties, or fetch the contacts in chunks (ContactFilter.ids)"
+        } else {
+            error.message ?: error.javaClass.simpleName
+        }
 
     /**
      * Implement this method to handle the actual method call logic. Results should be posted to the
@@ -49,6 +56,28 @@ abstract class BaseHandler(
         value: Any?,
     ) {
         mainHandler.post { result.success(value) }
+    }
+
+    /**
+     * Runs [launch] (a startActivity call) on the main thread. A screen that can't be opened (no
+     * app to handle it, or an intent too large) fails the call instead of crashing the app.
+     */
+    protected fun postLaunch(
+        result: MethodChannel.Result,
+        onFailure: () -> Unit = {},
+        launch: () -> Unit,
+    ) {
+        mainHandler.post {
+            runCatching(launch).onFailure { error ->
+                Log.w("FlutterContacts", "Failed to open the system screen", error)
+                onFailure()
+                result.error(
+                    "flutter_contacts_error",
+                    "Failed to open the system screen: ${error.message ?: error.javaClass.simpleName}",
+                    null,
+                )
+            }
+        }
     }
 
     protected fun postError(

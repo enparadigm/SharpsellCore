@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/form/enums/bi_form_enums.dart';
@@ -7,7 +8,7 @@ import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_footer.dart
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_table.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class MyProductsTemplate extends BIBaseTemplate {
@@ -118,7 +119,7 @@ class MyProductsTemplate extends BIBaseTemplate {
                     myProductTableHeader!.isNotEmpty)
                   Padding(
                     padding:
-                        EdgeInsets.all(SmartsellSpacingConstants.spacing12),
+                        EdgeInsets.all(AppSpacing.spacing12),
                     child: BITable(
                       lastRowBold:
                           biTableLastRowBold && i == pageRows.length - 1,

@@ -16,10 +16,10 @@ import firebase_core
 import flutter_contacts
 import flutter_inappwebview_ios
 import flutter_local_notifications
-import flutter_native_contact_picker
 import flutter_web_auth_2
 import flutter_webrtc
 import fluttertoast
+import geolocator_apple
 import image_cropper
 import image_gallery_saver_plus
 import image_picker_ios
@@ -83,9 +83,6 @@ import webview_flutter_wkwebview
         if let flutterLocalNotificationsPlugin = registry.registrar(forPlugin: "FlutterLocalNotificationsPlugin") {
             FlutterLocalNotificationsPlugin.register(with: flutterLocalNotificationsPlugin)
         }
-        if let flutterNativeContactPickerPlugin = registry.registrar(forPlugin: "FlutterNativeContactPickerPlugin") {
-            FlutterNativeContactPickerPlugin.register(with: flutterNativeContactPickerPlugin)
-        }
         if let flutterWebAuth2Plugin = registry.registrar(forPlugin: "FlutterWebAuth2Plugin") {
             FlutterWebAuth2Plugin.register(with: flutterWebAuth2Plugin)
         }
@@ -94,6 +91,9 @@ import webview_flutter_wkwebview
         }
         if let fluttertoastPlugin = registry.registrar(forPlugin: "FluttertoastPlugin") {
             FluttertoastPlugin.register(with: fluttertoastPlugin)
+        }
+        if let geolocatorPlugin = registry.registrar(forPlugin: "GeolocatorPlugin") {
+            GeolocatorPlugin.register(with: geolocatorPlugin)
         }
         if let fLTImageCropperPlugin = registry.registrar(forPlugin: "FLTImageCropperPlugin") {
             FLTImageCropperPlugin.register(with: fLTImageCropperPlugin)

@@ -9,8 +9,8 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CommonSplashScreen(
-      appName: "sharpsell",
-      desc: 'for sales superheroes',
+      appName: "SmartSell",
+      desc: 'For Sales Superheroes',
       bgColor: context.theme.white,
     );
   }

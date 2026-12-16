@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "Packages/FlutterFramework"),
-        .package(url: "https://github.com/daily-co/daily-client-ios", exact: "0.41.0"),
+        .package(url: "https://github.com/daily-co/daily-client-ios", exact: "0.42.0"),
         .package(url: "https://github.com/firebase/firebase-ios-sdk", exact: "13.1.1"),
         .package(url: "https://github.com/apple/swift-collections.git", from: "1.2.1"),
         .package(url: "https://github.com/TimOliver/TOCropViewController.git", from: "3.2.0"),
@@ -41,10 +41,10 @@ let package = Package(
                 .target(name: "flutter_contacts"),
                 .target(name: "flutter_inappwebview_ios"),
                 .target(name: "flutter_local_notifications"),
-                .target(name: "flutter_native_contact_picker"),
                 .target(name: "flutter_web_auth_2"),
                 .target(name: "flutter_webrtc"),
                 .target(name: "fluttertoast"),
+                .target(name: "geolocator_apple"),
                 .target(name: "image_cropper"),
                 .target(name: "image_gallery_saver_plus"),
                 .target(name: "image_picker_ios"),
@@ -222,16 +222,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "flutter_native_contact_picker",
-            dependencies: [
-                .product(name: "FlutterFramework", package: "FlutterFramework"),
-            ],
-            path: "Packages/flutter_native_contact_picker/Sources/flutter_native_contact_picker",
-            resources: [
-                .process("PrivacyInfo.xcprivacy")
-            ]
-        ),
-        .target(
             name: "flutter_web_auth_2",
             dependencies: [
                 .product(name: "FlutterFramework", package: "FlutterFramework"),
@@ -263,6 +253,21 @@ let package = Package(
             ],
             cSettings: [
                 .headerSearchPath("include/fluttertoast")
+            ]
+        ),
+        .target(
+            name: "geolocator_apple",
+            dependencies: [
+                .product(name: "FlutterFramework", package: "FlutterFramework"),
+            ],
+            path: "Packages/geolocator_apple/Sources/geolocator_apple",
+            resources: [
+                .process("PrivacyInfo.xcprivacy")
+            ],
+            publicHeadersPath: "include/geolocator_apple",
+            cSettings: [
+                .headerSearchPath("include/geolocator_apple"),
+                .define("BYPASS_PERMISSION_LOCATION_ALWAYS", to: "0")
             ]
         ),
         .target(

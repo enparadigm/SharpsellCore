@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_footer.dart
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_table.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class MyBenefitsTemplate extends BIBaseTemplate {
@@ -161,7 +162,7 @@ class MyBenefitsTemplate extends BIBaseTemplate {
                       ),
                     ),
                     SizedBox(
-                      height: SmartsellSpacingConstants.spacing12,
+                      height: AppSpacing.spacing12,
                     ),
                   ],
                   if (myBenefitPayAnnualPrem != null &&
@@ -172,7 +173,7 @@ class MyBenefitsTemplate extends BIBaseTemplate {
                       isColorFill: true,
                     ),
                     SizedBox(
-                      height: SmartsellSpacingConstants.spacing12,
+                      height: AppSpacing.spacing12,
                     ),
                   ],
                   if (myBenefitYearTableHeader != null &&
@@ -189,21 +190,21 @@ class MyBenefitsTemplate extends BIBaseTemplate {
                       ),
                     ),
                     SizedBox(
-                      height: SmartsellSpacingConstants.spacing12,
+                      height: AppSpacing.spacing12,
                     ),
                   ],
                   if (myBenefitGuranteedDeathBenefit != null &&
                       myBenefitGuranteedDeathBenefit!.isNotEmpty) ...[
                     textDivider(myBenefitGuranteedDeathBenefit, context),
                     SizedBox(
-                      height: SmartsellSpacingConstants.spacing12,
+                      height: AppSpacing.spacing12,
                     ),
                   ],
                   if (myBenefitMaturityBenefit != null &&
                       myBenefitMaturityBenefit!.isNotEmpty) ...[
                     textDivider(myBenefitMaturityBenefit, context),
                     SizedBox(
-                      height: SmartsellSpacingConstants.spacing12,
+                      height: AppSpacing.spacing12,
                     ),
                   ],
                   if (myBenefitDisclaimer != null &&
@@ -211,7 +212,7 @@ class MyBenefitsTemplate extends BIBaseTemplate {
                     Text(
                       myBenefitDisclaimer ?? "",
                       style: context.theme.textTheme.paragraph3Dark.copyWith(
-                        fontSize: SmartsellSpacingConstants.spacing8,
+                        fontSize: AppSpacing.spacing8,
                       ),
                     )
                 ],
@@ -235,9 +236,9 @@ class MyBenefitsTemplate extends BIBaseTemplate {
             ? context.theme.primaryLight
             : context.theme.transparent,
         border: Border.all(color: context.theme.primaryLight),
-        borderRadius: BorderRadius.circular(SmartsellSpacingConstants.spacing8),
+        borderRadius: BorderRadius.circular(AppSpacing.spacing8),
       ),
-      padding: EdgeInsets.all(SmartsellSpacingConstants.spacing8),
+      padding: EdgeInsets.all(AppSpacing.spacing8),
       child: Text(
         text ?? "",
         textAlign: TextAlign.center,

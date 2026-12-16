@@ -1,7 +1,7 @@
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/common_widgets/bi_configurable_image.dart';
 import 'package:sharpsell/smartsell/app/extensions/context_extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
 
 enum STRowPosition { START, MIDDLE, END }
 
@@ -199,7 +199,7 @@ class SimpleTableTextCell extends SimpleTableCell {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Padding(
-              padding: EdgeInsets.fromLTRB(0, 0, SmartsellSpacingConstants.spacing8, 0),
+              padding: EdgeInsets.fromLTRB(0, 0, AppSpacing.spacing8, 0),
               child: BIConfigurableImage(
                 imageUrl: svgAssetPath!,
                 width: 32,
@@ -298,18 +298,18 @@ class SimpleTableTextCell extends SimpleTableCell {
         minWidth: 136,
       ),
       padding: EdgeInsets.fromLTRB(
-        isPlanDetails ? SmartsellSpacingConstants.spacing8 : SmartsellSpacingConstants.spacing8,
+        isPlanDetails ? AppSpacing.spacing8 : AppSpacing.spacing8,
         svgAssetPath != null
-            ? SmartsellSpacingConstants.spacing8
+            ? AppSpacing.spacing8
             : isPlanDetails
-                ? SmartsellSpacingConstants.spacing12
-                : SmartsellSpacingConstants.spacing6,
-        isPlanDetails ? SmartsellSpacingConstants.spacing8 : SmartsellSpacingConstants.spacing8,
+                ? AppSpacing.spacing12
+                : AppSpacing.spacing6,
+        isPlanDetails ? AppSpacing.spacing8 : AppSpacing.spacing8,
         svgAssetPath != null
-            ? SmartsellSpacingConstants.spacing8
+            ? AppSpacing.spacing8
             : isPlanDetails
-                ? SmartsellSpacingConstants.spacing12
-                : SmartsellSpacingConstants.spacing6,
+                ? AppSpacing.spacing12
+                : AppSpacing.spacing6,
       ),
       decoration: BoxDecoration(
         color: backgroundColor,

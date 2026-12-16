@@ -3,10 +3,10 @@ import 'package:sharpsell/smartsell/app/common_tasks/analytics.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
 import 'package:sharpsell/smartsell/app/navigation/sync_navigation_cooldown.dart';
-import 'package:sharpsell/smartsell/features/sync/screens/base_sync_screen.dart';
-import 'package:sharpsell/smartsell/features/sync/services/shared_sync_service.dart';
-import 'package:sharpsell/smartsell/features/sync/sync_oltp_analytics.dart';
 import 'package:sharpsell/smartsell/features/sharpsell_enablement/context_extensions.dart';
+import 'package:sharpsell/smartsell/features/sync/screens/base_sync_screen.dart';
+import 'package:sharpsell/smartsell/features/sync/sync_oltp_analytics.dart';
+import 'package:sharpsell/smartsell/features/sync/sync_view_model.dart';
 import 'package:sharpsell/util/sentry_monitring.dart';
 
 /// Learning / enablement version check and content sync (API, DB, prefs, analytics).
@@ -91,7 +91,7 @@ class PluginSync {
     if (!context.mounted) return;
 
     Log.i('PluginSync: configs missing, fetching');
-    await SharedSyncService().callConfigApi(
+    await SyncViewModel.callConfigApi(
       context: context,
       onSuccess: () {
         Log.i('PluginSync: config bootstrap done');

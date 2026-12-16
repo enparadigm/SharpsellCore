@@ -1,9 +1,10 @@
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:sharpsell/bi_automation/common_widgets/bi_configurable_image.dart';
 import 'package:sharpsell/bi_automation/form/enums/bi_form_enums.dart';
 import 'package:sharpsell/bi_automation/presentation/templates/bi_base_template.dart';
 import 'package:sharpsell/smartsell/app/extensions/extensions.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class ComboCoverTemplate extends BIBaseTemplate {
@@ -34,10 +35,10 @@ class ComboCoverTemplate extends BIBaseTemplate {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            SizedBox(height: SmartsellSpacingConstants.spacing12),
+            SizedBox(height: AppSpacing.spacing12),
             ConstrainedBox(
               constraints: BoxConstraints(
-                maxHeight: SmartsellSpacingConstants.spacing48,
+                maxHeight: AppSpacing.spacing48,
               ),
               child: Align(
                 alignment: Alignment.topRight,
@@ -46,13 +47,13 @@ class ComboCoverTemplate extends BIBaseTemplate {
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: SmartsellSpacingConstants.spacing12,
+                horizontal: AppSpacing.spacing12,
               ),
               child: _planNameWithFeature(context),
             ),
             Container(
               color: context.theme.primaryLight,
-              height: SmartsellSpacingConstants.spacing4,
+              height: AppSpacing.spacing4,
             ),
             Expanded(
                 child: BIConfigurableImage(
@@ -67,7 +68,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
           alignment: Alignment.bottomCenter,
           child: Container(
             color: context.theme.accentDark,
-            height: SmartsellSpacingConstants.spacing4,
+            height: AppSpacing.spacing4,
           ),
         ),
       ],
@@ -78,7 +79,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
     return Column(
       children: [
         SizedBox(
-          height: SmartsellSpacingConstants.spacing12,
+          height: AppSpacing.spacing12,
         ),
         if (disclaimer != null && disclaimer!.isNotEmpty)
           Text(
@@ -86,7 +87,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
             textAlign: TextAlign.justify,
             style: context.theme.textTheme.paragraph3Dark.copyWith(
               color: context.theme.accentDark,
-              fontSize: SmartsellSpacingConstants.spacing8,
+              fontSize: AppSpacing.spacing8,
             ),
           ),
         if (planName != null && planName!.isNotEmpty)
@@ -95,8 +96,8 @@ class ComboCoverTemplate extends BIBaseTemplate {
             child: Container(
               color: context.theme.accentDark,
               padding: EdgeInsets.symmetric(
-                horizontal: SmartsellSpacingConstants.spacing32 * 2,
-                vertical: SmartsellSpacingConstants.spacing8,
+                horizontal: AppSpacing.spacing32 * 2,
+                vertical: AppSpacing.spacing8,
               ),
               child: Text(
                 planName ?? "",
@@ -117,7 +118,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
           ),
         if (planSubtitle != null && planSubtitle!.isNotEmpty) ...[
           SizedBox(
-            height: SmartsellSpacingConstants.spacing8,
+            height: AppSpacing.spacing8,
           ),
           Text(
             planSubtitle ?? "",
@@ -128,7 +129,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
         ],
         if (introducingText != null && introducingText!.isNotEmpty) ...[
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           Text(
             introducingText!,
@@ -139,17 +140,17 @@ class ComboCoverTemplate extends BIBaseTemplate {
         if (aboutPlanFooterImageUrl != null &&
             aboutPlanFooterImageUrl!.isNotEmpty) ...[
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           ConstrainedBox(
             constraints:
-                BoxConstraints(maxHeight: SmartsellSpacingConstants.spacing12),
+                BoxConstraints(maxHeight: AppSpacing.spacing12),
             child: BIConfigurableImage(imageUrl: aboutPlanFooterImageUrl),
           )
         ],
         if (giftLogoUrl != null && giftLogoUrl!.isNotEmpty) ...[
           SizedBox(
-            height: SmartsellSpacingConstants.spacing12,
+            height: AppSpacing.spacing12,
           ),
           ConstrainedBox(
             constraints: BoxConstraints(maxHeight: 128),
@@ -157,7 +158,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
           )
         ],
         SizedBox(
-          height: SmartsellSpacingConstants.spacing12,
+          height: AppSpacing.spacing12,
         ),
       ],
     );
@@ -174,7 +175,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
           ],
         ),
       ),
-      padding: EdgeInsets.all(SmartsellSpacingConstants.spacing16),
+      padding: EdgeInsets.all(AppSpacing.spacing16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
@@ -187,7 +188,7 @@ class ComboCoverTemplate extends BIBaseTemplate {
             ),
           if (insuredHeading != null && insuredHeading!.isNotEmpty)
             Padding(
-              padding: EdgeInsets.only(top: SmartsellSpacingConstants.spacing4),
+              padding: EdgeInsets.only(top: AppSpacing.spacing4),
               child: Text(
                 insuredHeading!,
                 style: context.theme.textTheme.paragraph3Light

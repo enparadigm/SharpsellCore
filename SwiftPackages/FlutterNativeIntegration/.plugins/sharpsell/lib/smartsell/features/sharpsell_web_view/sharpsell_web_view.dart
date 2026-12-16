@@ -13,15 +13,14 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:sharpsell/components/sharpsell_easy_debounce/easy_debounce.dart';
 import 'package:sharpsell/router/router_commands.dart';
 import 'package:sharpsell/sharpsell.dart';
-import 'package:sharpsell_design_library/app/app.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/action_intent.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/analytics.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/deeplink_redirection.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/log.dart';
-import 'package:sharpsell/smartsell/app/common_tasks/string_helper.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/logout.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/native_channel.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/sharpsell_analytics/device_info.dart';
+import 'package:sharpsell/smartsell/app/common_tasks/string_helper.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/toast.dart';
 import 'package:sharpsell/smartsell/app/common_tasks/web_message_event.dart';
 import 'package:sharpsell/smartsell/app/common_widgets/circular_loader.dart';
@@ -40,9 +39,9 @@ import 'package:sharpsell/standard_components/standard_layout.dart';
 import 'package:sharpsell/standard_components/standard_mobile_app_bar.dart';
 import 'package:sharpsell/standard_components/utility.dart';
 import 'package:sharpsell/util/aes_util.dart';
+import 'package:sharpsell_design_library/app/app.dart';
 import 'package:universal_platform/universal_platform.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:webviewx_plus/webviewx_plus.dart';
 
 class SharpsellWebView extends StatefulWidget {
   String url;
@@ -64,7 +63,6 @@ class SharpsellWebView extends StatefulWidget {
 
 class _SharpsellWebViewState extends State<SharpsellWebView> {
   bool isLoading = false;
-  WebViewXController? webViewController;
   InAppWebViewController? mobileViewController;
   StreamSubscription? _tokenExpiryStreamSub;
   String baseUrlHost = "";
@@ -73,13 +71,7 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
 
   @override
   void dispose() {
-    if (UniversalPlatform.isWeb) {
-      if (_tokenExpiryStreamSub != null) {
-        _tokenExpiryStreamSub!.cancel();
-      }
-      webViewController!.dispose();
-    }
-
+    _tokenExpiryStreamSub?.cancel();
     super.dispose();
   }
 
@@ -284,59 +276,11 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
         "is_web_platform": UniversalPlatform.isWeb,
         "client_data": clientData,
       };
-      // print(loginResponse?.clientMetaData ?? {});
-      if (UniversalPlatform.isWeb) {
-        return WebViewX(
-          webSpecificParams: WebSpecificParams(
-            webAllowFullscreenContent: false,
-            additionalAllowOptions: const [
-              'accelerometer',
-              'clipboard-write',
-              'encrypted-media',
-              'gyroscope',
-              'picture-in-picture',
-              'camera',
-              'microphone',
-            ],
-            additionalSandboxOptions: [
-              'allow-downloads',
-              'allow-forms',
-              'allow-modals',
-              'allow-orientation-lock',
-              'allow-pointer-lock',
-              'allow-popups',
-              'allow-popups-to-escape-sandbox',
-              'allow-presentation',
-              'allow-same-origin',
-              if (widget.appLinkResponse?.isAllowTopUrlRedirection ?? true) 'allow-top-navigation',
-              if (widget.appLinkResponse?.isAllowTopUrlRedirection ?? true)
-                'allow-top-navigation-by-user-activation',
-            ],
-          ),
-          height: constraint.maxHeight,
-          width: constraint.maxWidth,
-          onPageFinished: onPageFinished,
-          initialContent: "$webURL&user_id=${SharpsellPreference().getLoginNewData()?.user.id}",
-          onPageStarted: (src) {
-            final Config? config = SharpsellPreference().getConfig();
-            if (src.contains("${config?.baseUrl}/app")) {
-              _deepLinkRedirection(src);
-            }
-          },
-          onWebViewCreated: (controller) async {
-            webViewController = controller;
-            await initialiseWebView(
-              webURL: "$webURL&user_id=${SharpsellPreference().getLoginNewData()?.user.id}",
-              loginData: loginData,
-            );
-          },
-        );
-      } else {
-        // Do not Uri.decodeFull the full URL: nested magic_link / deeplink_url
-        // percent-encoding (%23, %3F, %26) must stay encoded or Android truncates at #.
-        final String url = "$webURL&user_id=${SharpsellPreference().getLoginNewData()?.user.id}";
+      // Do not Uri.decodeFull the full URL: nested magic_link / deeplink_url
+      // percent-encoding (%23, %3F, %26) must stay encoded or Android truncates at #.
+      final String url = "$webURL&user_id=${SharpsellPreference().getLoginNewData()?.user.id}";
 
-        return InAppWebView(
+      return InAppWebView(
           initialUrlRequest: URLRequest(url: WebUri.uri(Uri.parse(url))),
           onLoadResource: (controller, resource) {
             print(resource.url);
@@ -363,6 +307,9 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
           },
           onWebViewCreated: (controller) async {
             mobileViewController = controller;
+            if (UniversalPlatform.isWeb) {
+              await initialiseWebView(webURL: url, loginData: loginData);
+            }
 
             mobileViewController!.addJavaScriptHandler(
               handlerName: 'authHandler',
@@ -401,21 +348,23 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
               },
             );
 
-            await mobileViewController!.addWebMessageListener(
-              WebMessageListener(
-                jsObjectName: "webview1",
-                onPostMessage: (message, sourceOrigin, isMainFrame, replyProxy) {
-                  print("message${message}");
-                  EasyDebounce.debounce(
-                    'webviewPostMessage',
-                    const Duration(milliseconds: 500),
-                    () async {
-                      handlePostMessage(message?.data.toString() ?? "{}");
-                    },
-                  );
-                },
-              ),
-            );
+            if (!UniversalPlatform.isWeb) {
+              await mobileViewController!.addWebMessageListener(
+                WebMessageListener(
+                  jsObjectName: "webview1",
+                  onPostMessage: (message, sourceOrigin, isMainFrame, replyProxy) {
+                    print("message${message}");
+                    EasyDebounce.debounce(
+                      'webviewPostMessage',
+                      const Duration(milliseconds: 500),
+                      () async {
+                        handlePostMessage(message?.data.toString() ?? "{}");
+                      },
+                    );
+                  },
+                ),
+              );
+            }
 
             mobileViewController!.addJavaScriptHandler(
               handlerName: 'tokenExpiryLogout',
@@ -493,7 +442,6 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
           gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{}
             ..add(Factory<DragGestureRecognizer>(() => VerticalDragGestureRecognizer())),
         );
-      }
     } else {
       Log.e("Sharpsell - Config or loginResponse or company info are null");
       return Container();
@@ -687,7 +635,7 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
                 isWhatsAppShare: isWhatsapp,
               );
             } else if (type == "text") {
-            
+
               await Utility().shareOrDownload(
                 context: context,
                 prospectNumber: shareData["prospectNumber"] as String,
@@ -829,18 +777,9 @@ class _SharpsellWebViewState extends State<SharpsellWebView> {
     data = json.encode(loginData).replaceAll('"', '\\"');
     Log.i("Sharpsell - Data to be set on Cookie - $data");
     if (UniversalPlatform.isWeb) {
-      await webViewController!.loadContent(webURL).then((value) async {
-        await webViewController!.loadContent(webURL).then((value) async {
-          await webViewController!
-              .evalRawJavascript(
-                "document.cookie = 'login_response=$data;domain=$baseUrlHost;path=/;secure'",
-              )
-              .then((value) async {
-                Log.i("Sharpsell - Cookie set successfully and value is $value");
-                webViewController!.loadContent(webURL);
-              });
-        });
-      });
+      await mobileViewController?.evaluateJavascript(
+        source: "document.cookie = 'login_response=$data;domain=$baseUrlHost;path=/;secure'",
+      );
     }
   }
 

@@ -39,9 +39,6 @@ class CreateAllImpl(
         // Process contacts in batches to avoid exceeding operation limits
         val allContactIds = mutableListOf<String>()
         val maxOpsPerBatch = BatchHelper.MAX_OPERATIONS_PER_BATCH
-        val shouldAddYield: (Int) -> Boolean = { opIndex ->
-            BatchHelper.shouldYieldAtOperationIndex(opIndex)
-        }
 
         var ops = mutableListOf<ContentProviderOperation>()
         var rawContactIndices = mutableListOf<Int>()
@@ -52,7 +49,7 @@ class CreateAllImpl(
         fun flushBatch() {
             if (ops.isEmpty() || didError) return
 
-            val results = BatchHelper.applyInBatchesWithResults(contentResolver, AUTHORITY, ops)
+            val results = BatchHelper.applyWithBackReferences(contentResolver, AUTHORITY, ops)
 
             // Batch operation returns RawContact URIs only. Need to lookup Contact IDs because
             // they're required
@@ -96,13 +93,7 @@ class CreateAllImpl(
 
             var rawContactIndex = ops.size
             var newOps =
-                ContactBuilder.buildCreateOperations(
-                    contact,
-                    account,
-                    rawContactIndex,
-                    ops.size,
-                    shouldAddYield,
-                )
+                ContactBuilder.buildCreateOperationsForBatch(contact, account, rawContactIndex)
 
             if (ops.isNotEmpty() && ops.size + newOps.size > maxOpsPerBatch) {
                 flushBatch()
@@ -110,13 +101,7 @@ class CreateAllImpl(
 
                 rawContactIndex = ops.size
                 newOps =
-                    ContactBuilder.buildCreateOperations(
-                        contact,
-                        account,
-                        rawContactIndex,
-                        ops.size,
-                        shouldAddYield,
-                    )
+                    ContactBuilder.buildCreateOperationsForBatch(contact, account, rawContactIndex)
             }
 
             rawContactIndices.add(rawContactIndex)

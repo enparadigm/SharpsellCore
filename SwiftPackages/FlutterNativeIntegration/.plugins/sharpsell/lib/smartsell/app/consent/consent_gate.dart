@@ -8,7 +8,8 @@ import 'package:sharpsell/standard_components/consent_popup.dart';
 enum ConsentPlugin {
   pitchWiz('pitch_wiz'),
   insights('insights'),
-  copilot('copilot');
+  copilot('copilot'),
+  lms('lms');
 
   const ConsentPlugin(this.apiValue);
 

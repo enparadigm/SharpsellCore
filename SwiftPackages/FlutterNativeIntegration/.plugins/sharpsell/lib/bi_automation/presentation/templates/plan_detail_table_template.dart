@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sharpsell_design_library/app/app.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +8,7 @@ import 'package:sharpsell/bi_automation/presentation/templates/bi_base_template.
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_footer.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_page_header.dart';
 import 'package:sharpsell/bi_automation/presentation/widgets/bi_table.dart';
-import 'package:sharpsell/smartsell/app/styles/smartsell_spacing_constants.dart';
+
 import 'package:sharpsell/bi_automation/presentation/enums/bi_presentation_enums.dart';
 
 class PlanDetailsTableTemplate extends BIBaseTemplate {
@@ -173,9 +174,9 @@ class PlanDetailsTableTemplate extends BIBaseTemplate {
                   premiumDetailTableRows!.isNotEmpty)
                 Padding(
                   padding: EdgeInsets.only(
-                    left: SmartsellSpacingConstants.spacing12,
-                    top: SmartsellSpacingConstants.spacing12,
-                    right: SmartsellSpacingConstants.spacing12,
+                    left: AppSpacing.spacing12,
+                    top: AppSpacing.spacing12,
+                    right: AppSpacing.spacing12,
                   ),
                   child: BITable(
                     tableHeaders: premiumDetailTableHeaders,
@@ -188,13 +189,13 @@ class PlanDetailsTableTemplate extends BIBaseTemplate {
                   riderDetailTableRows != null &&
                   riderDetailTableRows!.isNotEmpty) ...[
                 SizedBox(
-                  height: SmartsellSpacingConstants.spacing24,
+                  height: AppSpacing.spacing24,
                 ),
                 Padding(
                   padding: EdgeInsets.only(
-                    left: SmartsellSpacingConstants.spacing12,
-                    bottom: SmartsellSpacingConstants.spacing12,
-                    right: SmartsellSpacingConstants.spacing12,
+                    left: AppSpacing.spacing12,
+                    bottom: AppSpacing.spacing12,
+                    right: AppSpacing.spacing12,
                   ),
                   child: BITable(
                     firstColumnFlex: int.tryParse(firstColumnFlex ?? "1") ?? 1,
