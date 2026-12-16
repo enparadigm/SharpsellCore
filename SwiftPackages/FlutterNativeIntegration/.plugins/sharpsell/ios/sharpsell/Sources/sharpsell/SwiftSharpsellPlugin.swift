@@ -76,15 +76,7 @@ public class SwiftSharpsellPlugin: NSObject, FlutterPlugin {
             }
             break
         case "navigate_back":
-            if UIApplication.topViewController() is FlutterViewController,
-               let viewController = UIApplication.topViewController() {
-                if let navVc = viewController.navigationController {
-                    navVc.interactivePopGestureRecognizer?.isEnabled = true
-                    navVc.popViewController(animated: true)
-                } else {
-                    viewController.dismiss(animated: true, completion: nil)
-                }
-            }
+            UIApplication.dismissSharpSellIfNeeded()
             break
         case "check_iOS_topVC":
             if let viewController = UIApplication.topViewController() {
@@ -463,6 +455,18 @@ extension UIApplication {
             return topViewController(base: presented)
         }
         return base
+    }
+
+    class func dismissSharpSellIfNeeded() {
+        let flutter = topViewController() as? FlutterViewController
+        if let navVc = flutter?.navigationController {
+            navVc.interactivePopGestureRecognizer?.isEnabled = true
+            navVc.popViewController(animated: true)
+            return
+        }
+        if let flutter, flutter.presentingViewController != nil {
+            flutter.dismiss(animated: true)
+        }
     }
 }
 

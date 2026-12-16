@@ -46,54 +46,46 @@ public struct SharpSellWrapper{
         var methodChannel: FlutterMethodChannel?
         var sdkRedirectHandler: ((String) -> Void)?
         weak var hostWindow: UIWindow?
-        var overlayWindow: UIWindow?
+        var hostRootViewController: UIViewController?
 
         func show(_ flutter: UIViewController) {
-            let apply = { [weak self] in
+            onMain { [weak self] in
                 guard let self else { return }
-                let host = Self.sceneWindow()
-                if self.hostWindow == nil {
-                    self.hostWindow = host
-                }
-                guard let scene = host?.windowScene
-                        ?? UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else {
-                    NSLog("Sharpsell Error: No UIWindowScene available to show Flutter")
+                guard let window = Self.sceneWindow() else {
+                    NSLog("Sharpsell Error: No UIWindow available to show Flutter")
                     return
                 }
-                let window = self.overlayWindow ?? UIWindow(windowScene: scene)
-                self.overlayWindow = window
+                if self.hostWindow == nil {
+                    self.hostWindow = window
+                    self.hostRootViewController = window.rootViewController
+                }
                 if window.rootViewController !== flutter {
                     window.rootViewController = flutter
                 }
-                window.windowLevel = .normal
-                window.isHidden = false
                 window.makeKeyAndVisible()
-            }
-            if Thread.isMainThread {
-                apply()
-            } else {
-                DispatchQueue.main.async(execute: apply)
             }
         }
 
         func restoreHostIfNeeded() {
-            let apply = { [weak self] in
+            onMain { [weak self] in
                 guard let self else { return }
-                let host = self.hostWindow
-                if let overlay = self.overlayWindow {
-                    overlay.isHidden = true
-                    if overlay.rootViewController === self.viewController {
-                        overlay.rootViewController = nil
-                    }
-                }
-                self.overlayWindow = nil
+                let window = self.hostWindow
+                let root = self.hostRootViewController
                 self.hostWindow = nil
-                host?.makeKeyAndVisible()
+                self.hostRootViewController = nil
+                guard let window, let root else { return }
+                if window.rootViewController === self.viewController {
+                    window.rootViewController = root
+                }
+                window.makeKeyAndVisible()
             }
+        }
+
+        private func onMain(_ work: @escaping () -> Void) {
             if Thread.isMainThread {
-                apply()
+                work()
             } else {
-                DispatchQueue.main.async(execute: apply)
+                DispatchQueue.main.async(execute: work)
             }
         }
 
@@ -142,18 +134,13 @@ public struct SharpSellWrapper{
                 return
             }
             let path = call.arguments as? String ?? ""
+            let handler = host?.sdkRedirectHandler
+            handler?(path)
             let isClose = path == "back" || path == "logout"
             if isClose {
-                DispatchQueue.main.async {
-                    host?.restoreHostIfNeeded()
-                }
+                host?.restoreHostIfNeeded()
             }
-            guard let handler = host?.sdkRedirectHandler else {
-                result(false)
-                return
-            }
-            handler(path)
-            result(true)
+            result(handler != nil || isClose)
         }
         flutterHost.methodChannel = methodChannel
         return methodChannel
