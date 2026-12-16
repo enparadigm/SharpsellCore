@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 import Flutter
 import FlutterPluginRegistrant
 import os
@@ -44,6 +45,56 @@ public struct SharpSellWrapper{
         var viewController: FlutterViewController?
         var methodChannel: FlutterMethodChannel?
         var sdkRedirectHandler: ((String) -> Void)?
+        weak var hostWindow: UIWindow?
+        var hostRootViewController: UIViewController?
+
+        func show(_ flutter: UIViewController) {
+            onMain { [weak self] in
+                guard let self else { return }
+                guard let window = Self.sceneWindow() else {
+                    NSLog("Sharpsell Error: No UIWindow available to show Flutter")
+                    return
+                }
+                if self.hostWindow == nil {
+                    self.hostWindow = window
+                    self.hostRootViewController = window.rootViewController
+                }
+                if window.rootViewController !== flutter {
+                    window.rootViewController = flutter
+                }
+                window.makeKeyAndVisible()
+            }
+        }
+
+        func restoreHostIfNeeded() {
+            onMain { [weak self] in
+                guard let self else { return }
+                let window = self.hostWindow
+                let root = self.hostRootViewController
+                self.hostWindow = nil
+                self.hostRootViewController = nil
+                guard let window, let root else { return }
+                if window.rootViewController === self.viewController {
+                    window.rootViewController = root
+                }
+                window.makeKeyAndVisible()
+            }
+        }
+
+        private func onMain(_ work: @escaping () -> Void) {
+            if Thread.isMainThread {
+                work()
+            } else {
+                DispatchQueue.main.async(execute: work)
+            }
+        }
+
+        private static func sceneWindow() -> UIWindow? {
+            let windows = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .flatMap { $0.windows }
+            return windows.first(where: \.isKeyWindow) ?? windows.first(where: { !$0.isHidden })
+        }
     }
     
     //MARK: - Init Declaration
@@ -83,12 +134,13 @@ public struct SharpSellWrapper{
                 return
             }
             let path = call.arguments as? String ?? ""
-            guard let handler = host?.sdkRedirectHandler else {
-                result(false)
-                return
+            let handler = host?.sdkRedirectHandler
+            handler?(path)
+            let isClose = path == "back" || path == "logout"
+            if isClose {
+                host?.restoreHostIfNeeded()
             }
-            handler(path)
-            result(true)
+            result(handler != nil || isClose)
         }
         flutterHost.methodChannel = methodChannel
         return methodChannel
@@ -115,7 +167,7 @@ public struct SharpSellWrapper{
                 return
             }
             NSLog("Sharpsell - in getMoEngageAppId - \(appId)")
-            let sdkConfig = MoEngageSDKConfig(withAppID: appId)
+            let sdkConfig = MoEngageSDKConfig(appId: appId, dataCenter: .data_center_01)
             MoEngageInitializer.sharedInstance.initializeDefaultInstance(sdkConfig)
         } onFailure: { errorMessage, _ in
             NSLog("Sharpsell Error: getMoEngageAppId failed - \(errorMessage)")
@@ -131,6 +183,7 @@ public struct SharpSellWrapper{
         //            os_log(.info, log: Log.tracking, "Creating Flutter Engine...")
         do {
             self.flutterEngine = try FlutterEngine(name: flutterEngineIdentifer)
+            flutterHost.restoreHostIfNeeded()
             flutterHost.viewController = nil
             flutterHost.methodChannel = nil
             guard let myengine = self.flutterEngine else {
@@ -208,7 +261,8 @@ public struct SharpSellWrapper{
     /// Opens the flutter home screen
     /// - Parameters:
     ///   - onSuccess: Success colsure will be called on succesfuly launching the flutter screen
-    ///   - flutterViewController: On succeful invoke call, flutter view controller will be sent back. Use this to show the flutter screen in you app
+    ///   - flutterViewController: Returned after the SDK shows Flutter on its own key window.
+    ///     Do not push or present this controller — plugins present system UI on `keyWindow.root`.
     ///   - onFailure: Failure closure will be called incase of any failure
     ///   - message: Flutter error message
     ///   - errorType: Passing the smartSellError enum by using this you check the type of error
@@ -242,6 +296,7 @@ public struct SharpSellWrapper{
                 } else {
                     do {
                         let flutterViewController = try getFlutterViewController()
+                        flutterHost.show(flutterViewController)
                         onSucess(flutterViewController)
                         initializeMoEngageIfNeeded()
                     } catch (SharpSellError.flutterEngineFailure){

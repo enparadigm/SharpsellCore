@@ -1,0 +1,6 @@
+import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/db/user/notification.dart';
+
+CREATE TABLE notification_history (
+    notification_data TEXT NOT NULL MAPPED BY `const NotificationDataConverter()` AS notificationData,
+    created_at INTEGER NOT NULL AS createdAt
+) WITH Notification;

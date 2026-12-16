@@ -1,0 +1,176 @@
+import 'package:sharpsell/smartsell/features/sharpsell_enablement/models/db/content/content_models.dart';
+
+CREATE TABLE meta_directories (
+    id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT,
+    thumbnail_url TEXT NOT NULL AS thumbnailUrl,
+    thumbnail_md5_hash TEXT NOT NULL AS thumbnailMd5Hash,
+    image_version INTEGER NOT NULL AS imageVersion,
+    display_type_id INTEGER NOT NULL AS displayTypeId,
+    confidential INTEGER NOT NULL,
+    screenshot INTEGER NOT NULL,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id)
+) WITH Directory;
+
+CREATE TABLE meta_posters (
+    id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    share_text TEXT AS shareText,
+    description TEXT NOT NULL,
+    reg_name TEXT AS regName,
+    reg_share_text TEXT AS regShareText,
+    reg_description TEXT AS regDescription,
+    thumbnail_url TEXT NOT NULL AS thumbnailUrl,
+    image_url TEXT NOT NULL AS imageUrl,
+    image_md5_hash TEXT NOT NULL AS imageMd5Hash,
+    image_version INTEGER NOT NULL AS imageVersion,
+    language_id INTEGER NOT NULL AS languageId,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    version TEXT AS version,
+    json_v2 TEXT AS posterMeta,
+    PRIMARY KEY (id)
+) WITH Poster;
+
+CREATE TABLE meta_pdfs (
+    id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    share_text TEXT AS shareText,
+    description TEXT,
+    reg_name TEXT AS regName,
+    reg_share_text TEXT AS regShareText,
+    reg_description TEXT AS regDescription,
+    thumbnail_url TEXT NOT NULL AS thumbnailUrl,
+    thumbnail_md5_hash TEXT NOT NULL AS thumbnailMd5Hash,
+    image_version INTEGER NOT NULL AS imageVersion,
+    pdf_url TEXT NOT NULL AS pdfUrl,
+    pdf_md5_hash TEXT NOT NULL AS pdfMd5Hash,
+    pdf_version INTEGER NOT NULL AS pdfVersion,
+    language_id INTEGER NOT NULL AS languageId,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id)
+) WITH Pdf;
+
+CREATE TABLE meta_videos (
+    id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    share_text TEXT AS shareText,
+    description TEXT,
+    reg_name TEXT AS regName,
+    reg_share_text TEXT AS regShareText,
+    reg_description TEXT AS regDescription,
+    thumbnail_url TEXT AS thumbnailUrl,
+    thumbnail_md5_hash TEXT NOT NULL AS thumbnailMd5Hash,
+    image_version INTEGER NOT NULL AS imageVersion,
+    video_url TEXT NOT NULL AS videoUrl,
+    language_id INTEGER NOT NULL AS languageId,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id)
+) with Video;
+
+CREATE TABLE meta_posters_image_elements (
+    id INTEGER NOT NULL,
+    poster_id INTEGER NOT NULL AS posterId,
+    on_by_default INTEGER NOT NULL AS onByDefault,
+    top_margin INTEGER NOT NULL AS topMargin,
+    left_margin INTEGER NOT NULL AS leftMargin,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    shape TEXT NOT NULL AS shape,
+    keep_aspect_ratio INTEGER NOT NULL AS keepAspectRatio,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id),
+    FOREIGN KEY (poster_id) REFERENCES meta_posters(id)
+) with PosterImageElement;
+
+CREATE TABLE meta_posters_text_elements (
+    id INTEGER NOT NULL,
+    poster_id INTEGER NOT NULL AS posterId,
+    default_value TEXT NOT NULL AS defaultValue,
+    on_by_default INTEGER NOT NULL AS onByDefault,
+    top_margin INTEGER NOT NULL AS topMargin,
+    left_margin INTEGER NOT NULL AS leftMargin,
+    right_margin INTEGER NOT NULL AS rightMargin,
+    text_alignment TEXT NOT NULL AS textAlignment,
+    font_family TEXT NOT NULL AS fontFamily,
+    font_size INTEGER NOT NULL AS fontSize,
+    font_color TEXT NOT NULL AS fontColor,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id),
+    FOREIGN KEY (poster_id) REFERENCES meta_posters(id)
+) WITH PosterTextElement;
+
+CREATE TABLE meta_directories_language (
+    directory_id INTEGER NOT NULL AS directoryId,
+    language_id INTEGER NOT NULL AS languageId,
+    name TEXT NOT NULL,
+    description TEXT,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (directory_id, language_id),
+    FOREIGN KEY (directory_id) REFERENCES meta_directories(id),
+    FOREIGN KEY (language_id) REFERENCES meta_languages(id)
+) WITH DirectoryLanguage;
+
+CREATE TABLE meta_languages (
+    id INTEGER NOT NULL,
+    language TEXT NOT NULL,
+    reg_language TEXT AS regLanguage,
+    short_language TEXT NOT NULL AS shortLanguage,
+    sequence TINYINT NOT NULL,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id)
+) with Language;
+
+CREATE TABLE mapping_user_home_directory_content (
+    id INTEGER NOT NULL,
+    content_id INTEGER NOT NULL AS contentId,
+    content_type_id INTEGER NOT NULL AS contentTypeId,
+    sequence INTEGER NOT NULL,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id)
+) WITH HomeDirectoryContent;
+
+CREATE TABLE mapping_user_home_banner (
+    item_id INTEGER NOT NULL AS itemId,
+    item_type INTEGER NOT NULL AS itemType,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    action_target TEXT NOT NULL AS actionTarget,
+    action_text TEXT NOT NULL AS actionText,
+    carosel_type TEXT NOT NULL AS carouselType,
+    extra_data INTEGER NOT NULL AS extraData,
+    image_url TEXT NOT NULL AS imageUrl,
+    PRIMARY KEY (item_id)
+) WITH HomeBanner;
+
+CREATE TABLE mapping_user_directory_content (
+    id INTEGER NOT NULL,
+    directory_id INTEGER NOT NULL AS directoryId,
+    content_id INTEGER NOT NULL AS contentId,
+    content_type_id INTEGER NOT NULL AS contentTypeId,
+    sequence INTEGER NOT NULL,
+    created_at TEXT NOT NULL AS createdAt,
+    updated_at TEXT AS updatedAt,
+    PRIMARY KEY (id),
+    FOREIGN KEY (directory_id) REFERENCES meta_directories(id)
+) WITH DirectoryContent;
+
+CREATE TABLE mapping_specific_user_directory_content (
+    id INTEGER NOT NULL,
+    directory_id INTEGER NOT NULL AS directoryId,
+    content_id INTEGER NOT NULL AS contentId,
+    content_type_id INTEGER NOT NULL AS contentTypeId,
+    sequence INTEGER NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (directory_id) REFERENCES meta_directories(id)
+) WITH SpecificDirectoryContent;
