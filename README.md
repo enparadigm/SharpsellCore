@@ -127,7 +127,7 @@ Sample code on how to initialize the SDK is given below.
 
 ```Swift
        Sharpsell.services.open(arguments: [:]){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -149,7 +149,7 @@ Sample code on how to initialize the SDK is given below.
                                 "input_two" : presentationInputTwo]
                                 
        Sharpsell.services.open(arguments: presentationArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -168,7 +168,7 @@ Sample code on how to initialize the SDK is given below.
      let launchpadArgs = ["route" : "launchpad"]
                                 
        Sharpsell.services.open(arguments: launchpadArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -187,7 +187,7 @@ Sample code on how to initialize the SDK is given below.
      let mcDirArgs = ["route" : "mcDirectory"]
                                 
        Sharpsell.services.open(arguments: mcDirArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -206,7 +206,7 @@ Sample code on how to initialize the SDK is given below.
      let potdArgs = ["route" : "potd"]
                                 
        Sharpsell.services.open(arguments: potdArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -225,7 +225,7 @@ Sample code on how to initialize the SDK is given below.
      let dvcArgs = ["route" : "dvc"]
                                 
        Sharpsell.services.open(arguments: dvcArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -244,7 +244,7 @@ Sample code on how to initialize the SDK is given below.
      let tcHomeArgs = ["route" : "tcHome"]
                                 
        Sharpsell.services.open(arguments: tcHomeArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -262,7 +262,7 @@ Sample code on how to initialize the SDK is given below.
      let productBundleArgs = ["route" : "productBundle"]
                                 
        Sharpsell.services.open(arguments: productBundleArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
@@ -280,7 +280,7 @@ Sample code on how to initialize the SDK is given below.
      let quickLinksArgs = ["route" : "quickLinks"]
                                 
        Sharpsell.services.open(arguments: quickLinksArgs){ (flutterViewController) in
-            self.navigationController?.pushViewController(flutterViewController, animated: true)
+            // Flutter is already on screen. Do not push or present this controller.
         } onFailure: { (errorMessage, smartSellError) in
             switch smartSellError {
             case .flutterError:
